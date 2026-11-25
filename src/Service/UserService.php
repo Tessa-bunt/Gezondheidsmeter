@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Service;
+
+use Exception;
+use App\Domain\User;
+use App\Repository\UserRepository;
+
+class UserService
+{
+    private $userRepository;
+    private $partyRepository;
+    private $pdo;
+
+    public function __construct(UserRepository $userRepository)
+    {
+        $this->userRepository = $userRepository;
+    }
+
+    public function login($username, $password)
+    {
+        $result = $this->userRepository->findByUsername($username);
+
+        if (!$result || !password_verify($password, $result['password'])) {
+            throw new Exception('Gebruikersnaam of wachtwoord is onjuist.', 401);
+        }
+
+        $result = $this->userRepository->CreateNewSession($result['user']->id);
+
+        $user = $result['user'];
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $user->id;
+        $_SESSION['username'] = $user->username;
+
+        return $session = [
+            'session_id' => $result['session_id'],
+            'access_token' => $result['access_token'],
+            'expires_at' => $result['expires_at'],
+            'refresh_token' => $result['refresh_token'],
+        ];
+    }
+
+    // superadmin maakt een partij-login (rol 0) + de bijbehorende partij
+    public function register($username, $password)
+    {
+        if ($this->userRepository->findByUsername($username)) {
+            throw new Exception('Gebruikersnaam bestaat al.', 409);
+        }
+
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+        $this->pdo->beginTransaction();
+        try {
+            $user = $this->userRepository->save(new User('0', $username), $passwordHash);
+            $this->partyRepository->save((int) $user->id,);
+            $this->pdo->commit();
+        } catch (\Throwable $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
+
+        return $user;
+    }
+
+    public function logout()
+    {
+        session_unset();
+        session_destroy();
+    }
+
+
+    public function requireUser()
+    {
+        $user = $this->currentUser();
+        if (!$user) {
+            throw new Exception('Je bent niet ingelogd.', 401);
+        }
+
+        return $user;
+    }
+
+    public function currentUser()
+    {
+        if (empty($_SESSION['user_id'])) {
+            return null;
+        }
+        return $this->userRepository->findById((string) $_SESSION['user_id']);
+    }
+
+    // partij past zichzelf aan
+    public function updateOwnProfile(int $beheerderId, string $name, ?string $abbreviation, ?string $description, ?string $chairman, ?string $logoUrl)
+    {
+        $this->partyRepository->updateProfile($beheerderId, $name, $abbreviation, $description, $chairman, $logoUrl);
+        return $this->partyRepository->findByBeheerderId($beheerderId);
+    }
+
+}

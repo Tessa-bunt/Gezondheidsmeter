@@ -1,0 +1,17 @@
+{
+    "name": "leoni/gezondheidsmeter",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "leonie",
+            "email": "leonievdb1@outlook.com"
+        }
+    ],
+    "require": {
+        "bramus/router": "~1.6"
+    }
+}
