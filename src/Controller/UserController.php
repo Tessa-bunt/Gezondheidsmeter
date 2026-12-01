@@ -23,8 +23,8 @@ class UserController
     public function register(array $body)
     {
 
-        $username = trim($body['gebruikersnaam'] ?? '');
-        $password = (string) ($body['wachtwoord'] ?? '');
+        $username = trim($body['username'] ?? '');
+        $password = (string) ($body['password'] ?? '');
 
         $error = $this->validateUserLogin($username, $password);
         if ($error) {
