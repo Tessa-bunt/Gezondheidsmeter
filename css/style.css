@@ -137,4 +137,97 @@ h4 {
 }
 .btn--primary:active {
   transform: scale(0.98);
-}/*# sourceMappingURL=style.css.map */
+}
+
+.super-admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+.super-admin-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
+}
+.super-admin-sidebar {
+  display: flex;
+  flex: 0 0 224px;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 28px 24px;
+  background: #fff;
+  color: #174b3d;
+  font-family: "Poppins", sans-serif;
+}
+.super-admin-sidebar__brand h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.super-admin-sidebar__brand p {
+  margin-top: 30px;
+  color: #49675f;
+  font-size: 0.55rem;
+  font-weight: 600;
+}
+.super-admin-sidebar__role {
+  margin: 30px 0 20px;
+  padding: 17px 12px;
+  border-radius: 22px;
+  background: #e5eee7;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.super-admin-sidebar__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.super-admin-sidebar__links a {
+  display: block;
+  padding: 13px 12px;
+  border-radius: 12px;
+  color: #49675f;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.super-admin-sidebar__links a:hover, .super-admin-sidebar__links a:focus-visible {
+  background: #e5eee7;
+  color: #174b3d;
+}
+.super-admin-sidebar__links a.is-active {
+  background: #e5eee7;
+  color: #174b3d;
+  font-weight: 600;
+}
+.super-admin-sidebar__privacy {
+  margin-top: 28px;
+  padding: 27px 16px 23px;
+  border-radius: 22px;
+  background: #174b3d;
+  color: #fff;
+}
+.super-admin-sidebar__privacy h2 {
+  margin: 0 0 16px;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.super-admin-sidebar__privacy p {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.super-admin-sidebar__logout {
+  align-self: flex-start;
+  margin-top: 30px;
+  color: #c62828;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.super-admin-sidebar__logout:hover, .super-admin-sidebar__logout:focus-visible {
+  text-decoration: underline;
+}
