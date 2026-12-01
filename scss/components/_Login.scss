@@ -1,0 +1,72 @@
+@use '../global/variables' as *;
+
+$PrimaryColorA: #174B3D;
+$PrimaryColorB: #276453;
+
+body{
+    margin: 0px;
+}
+.Left_side {
+    width: 45%;
+    background-color: $PrimaryColorA;
+    height: 900px;
+    color:white;
+}
+
+.Right_side {
+    width: 55%;
+    background-color: #FFFFFF;
+    height: auto;
+    display:flex;
+}
+
+.Merkpaneel{
+    height: auto;
+    display:flex;
+    flex-direction: column;
+    padding: 10%;
+    width: 80%;
+    gap:15px;
+}
+
+.TextArea {
+    color: white;
+    font-size: 20px;
+    padding:25px;
+    border-radius: 20px;
+    background-color: $PrimaryColorB;
+    gap:10px;
+}
+
+.Beheerder_inloggen {
+    height: auto;
+    display:flex;
+    flex-direction: column;
+    padding: 10%;
+    width: 80%;
+    gap:15px;
+}
+
+.Page{
+    display:flex;
+}
+
+h1 {
+    margin: 0px;
+    margin-bottom: 15px;
+}
+
+h2{
+    margin:0px;
+    margin-bottom: 15px;
+    font-weight: normal;
+}
+
+p{
+    margin:0px;
+}
+
+h4{
+    font-size: 70px;
+    margin:0px;
+}
