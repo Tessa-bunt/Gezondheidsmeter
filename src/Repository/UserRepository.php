@@ -90,8 +90,9 @@ class UserRepository
     }
 
 
-    public function UpdateSession($sessionId, $accessToken, $refreshToken){
-        
+    public function UpdateSession($sessionId, $accessToken, $refreshToken)
+    {
+
         $expiresAt = (new \DateTime())->modify('+1 hour');
         //update accestoken
         $accessToken = bin2hex(random_bytes(32));
@@ -107,16 +108,16 @@ class UserRepository
         ];
     }
 
-    public function deleteSession($sessionId, $accesToken)
+    public function deleteSession($sessionId, $accessToken)
     {
         $stmt = $this->pdo->prepare('DELETE FROM sessions WHERE id = ? AND access_token = ?');
-        $stmt->execute([$sessionId, $accesToken]);
+        $stmt->execute([$sessionId, $accessToken]);
     }
-    
+
 
     public function findByUsername($username)
     {
-        $query = 'SELECT * FROM beheerder WHERE gebruikersnaam = ?';
+        $query = 'SELECT * FROM gm_users WHERE username = ?';
         $statement = $this->pdo->prepare($query);
         $statement->execute([$username]);
         $row = $statement->fetch(PDO::FETCH_ASSOC);
@@ -126,41 +127,40 @@ class UserRepository
         }
 
         return [
-            'user' => $this->makeUser($row),
-            'password' => $row['wachtwoord_hash'],
+            'username'     => $this->makeUser($row),
+            'password' => $row['password'],
         ];
     }
 
     public function save(User $user, $passwordHash)
     {
         $statement = $this->pdo->prepare(
-            'INSERT INTO beheerder (gebruikersnaam, wachtwoord_hash, rol) VALUES (?, ?, ?)'
+            'INSERT INTO gm_users (username, password) VALUES (?, ?)'
         );
         $statement->execute([
             $user->username,
             $passwordHash,
-        
+
         ]);
 
         return new User(
             (string) $this->pdo->lastInsertId(),
             $user->username,
-            
+
         );
     }
 
     private function makeUser(array $row)
     {
         return new User(
-            (string) $row['id'],
-            (string) $row['gebruikersnaam'],
-            (bool) $row['rol'],
+            (string) $row['user_id'],
+            (string) $row['username'],
         );
     }
 
     public function findById($userId)
     {
-        $query = 'SELECT * FROM beheerder WHERE id = ?';
+        $query = 'SELECT * FROM gm_users WHERE user_id = ?';
         $statement = $this->pdo->prepare($query);
         $statement->execute([$userId]);
         $row = $statement->fetch(PDO::FETCH_ASSOC);
@@ -174,26 +174,26 @@ class UserRepository
 
     public function update(User $user): ?User
     {
-        $stmt = $this->pdo->prepare('UPDATE beheerder SET gebruikersnaam = ?, rol = ? WHERE id = ?');
-        $stmt->execute([$user->username, (int) $user->id]);
+        $stmt = $this->pdo->prepare('UPDATE gm_users SET username = ? WHERE user_id = ?');
+        $stmt->execute([$user->username, $user->id]);
         return $this->findById($user->id);
     }
 
     public function delete(int $id): void
     {
-        $stmt = $this->pdo->prepare('DELETE FROM beheerder WHERE id = ?');
+        $stmt = $this->pdo->prepare('DELETE FROM gm_users WHERE user_id = ?');
         $stmt->execute([$id]);
     }
 
     public function updatePassword(int $id, string $passwordHash): void
     {
-        $stmt = $this->pdo->prepare('UPDATE beheerder SET wachtwoord_hash = ? WHERE id = ?');
+        $stmt = $this->pdo->prepare('UPDATE gm_users SET password = ? WHERE user_id = ?');
         $stmt->execute([$passwordHash, $id]);
     }
 
     public function updateUsername(int $id, string $username): void
     {
-        $stmt = $this->pdo->prepare('UPDATE beheerder SET gebruikersnaam = ? WHERE id = ?');
+        $stmt = $this->pdo->prepare('UPDATE gm_users SET username = ? WHERE user_id = ?');
         $stmt->execute([$username, $id]);
     }
 }

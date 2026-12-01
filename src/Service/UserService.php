@@ -19,24 +19,24 @@ class UserService
 
     public function login($username, $password)
     {
-        $result = $this->userRepository->findByUsername($username);
+        $row = $this->userRepository->findByUsername($username);
 
-        if (!$result || !password_verify($password, $result['password'])) {
+        if (!$row || !password_verify($password, $row['password'])) {
             throw new Exception('Gebruikersnaam of wachtwoord is onjuist.', 401);
         }
 
-        $result = $this->userRepository->CreateNewSession($result['user']->id);
+        $user = $row['username']; // User-object
+        $session = $this->userRepository->CreateNewSession((int) $user->id);
 
-        $user = $result['user'];
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user->id;
         $_SESSION['username'] = $user->username;
 
-        return $session = [
-            'session_id' => $result['session_id'],
-            'access_token' => $result['access_token'],
-            'expires_at' => $result['expires_at'],
-            'refresh_token' => $result['refresh_token'],
+        return [
+            'session_id'    => $session['session_id'],
+            'access_token'  => $session['access_token'],
+            'expires_at'    => $session['expires_at'],
+            'refresh_token' => $session['refresh_token'],
         ];
     }
 
@@ -93,5 +93,4 @@ class UserService
         $this->partyRepository->updateProfile($beheerderId, $name, $abbreviation, $description, $chairman, $logoUrl);
         return $this->partyRepository->findByBeheerderId($beheerderId);
     }
-
 }
