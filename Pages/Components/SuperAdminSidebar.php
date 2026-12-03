@@ -17,9 +17,6 @@
             <li>
                 <a href="artikelen.php"<?= isset($activePage) && $activePage === 'artikelen' ? ' class="is-active" aria-current="page"' : '' ?>>Artikelen</a>
             </li>
-            <li>
-                <a href="instellingen.php"<?= isset($activePage) && $activePage === 'instellingen' ? ' class="is-active" aria-current="page"' : '' ?>>Instellingen</a>
-            </li>
         </ul>
     </nav>
 
