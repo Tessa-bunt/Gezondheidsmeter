@@ -1,3 +1,5 @@
+@use '../global/variables' as *;
+
 .btn {
         display: flex;
     border: none;
@@ -11,24 +13,80 @@
 }
 
 /*Long red buttons (as seen in design)*/
-.btn--primary { 
-    background-color: #B8202E;
-    text-align: center;
-    width: 96%;
-    padding: 10px 2% 10px 2%;
-    color: white;
-    align-self: center;
-    border-radius: 10px;
-    font-weight: bold;
-    font-size: 16px;
+.btn { 
+    &__primary{
+        background-color: #B8202E;
+        text-align: center;
+        width: 100%;
+        padding: 10px 0% 10px 0%;
+        color: white;
+        align-self: center;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        border:none;
 
-    &:hover {
-        background-color: #80141e;
-        cursor: pointer;
+        &:hover {
+            background-color: #8d1723;
+            cursor: pointer;
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
     }
 
-    &:active {
-        transform: scale(0.98);
+    &__Small{
+        background-color: #B8202E;
+        text-align: center;
+        width: 30%;
+        padding: 10px 0% 10px 0%;
+        color: white;
+        align-self: center;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        border:none;
+
+        &:hover {
+            background-color: #8d1723;
+            cursor: pointer;
+        }
+
+        &:active {
+            transform: scale(0.98);
+        }
     }
+
+    &__invite{
+        background-color: $secondary_color;
+        text-align: center;
+        width: 100%;
+        padding: 10px 0% 10px 0%;
+        align-self: center;
+        border-radius: 10px;
+        font-weight: bold;
+        font-size: 16px;
+        border:none;
+
+        &:hover {
+            background-color: #c0cac2;
+            cursor: pointer;
+        }
+
+        &:active {
+            background-color: $secondary_color;
+        }
+    }
+
+    &__Dropdown{
+        padding:20px 0px 20px 0px;
+        background-color: $secondary_color;
+        border:none;
+        width:48%;
+        color: $primary_color;
+        border-radius: 20px;
+    }
+    
 }
 

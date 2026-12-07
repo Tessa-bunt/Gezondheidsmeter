@@ -1,0 +1,21 @@
+@use '../global/variables' as *;
+
+.input_field--primary{
+    padding:15px 10px 15px 10px;
+    border-radius:10px;
+    border:none;
+    background-color:$secondary_colorB;
+    font-size: 16px;
+}
+
+label{
+
+    margin:10px 0px 10px 0px;
+
+    &:hover{
+        cursor:pointer;
+        
+    }
+
+}
+

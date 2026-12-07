@@ -1,65 +1,110 @@
 @use '../global/variables' as *;
 
-$PrimaryColorA: #174B3D;
 $PrimaryColorB: #276453;
 
 body{
     margin: 0px;
 }
-.Left_side {
-    width: 45%;
-    background-color: $PrimaryColorA;
-    height: 900px;
-    color:white;
-}
 
-.Right_side {
-    width: 55%;
-    background-color: #FFFFFF;
-    height: auto;
+.LoginPage{
     display:flex;
 }
 
 .Merkpaneel{
-    height: auto;
+    width: 33%;
+    height:900px;
+    background-color: $primary_color;
     display:flex;
     flex-direction: column;
-    padding: 10%;
-    width: 80%;
+    padding: 5%;
     gap:15px;
+    color:white;
+
+    h1 {
+        margin: 0px;
+        margin-bottom: 40px;
+        color: white;
+        font-size: 40px;
+    }
+
+    p{
+        color:white;
+        font-size: 20px;
+        font-weight: light;
+        margin: 20px 0px 20px 0px;
+    }
+
+    .TextArea {
+        color: white;
+        font-size: 20px;
+        padding:30px 25px 30px 25px;
+        border-radius: 20px;
+        background-color: $primary_colorB;
+        gap:10px;
+        margin:20px 0px 20px 0px;
+    }
 }
 
-.TextArea {
-    color: white;
-    font-size: 20px;
-    padding:25px;
-    border-radius: 20px;
-    background-color: $PrimaryColorB;
-    gap:10px;
+.Alt{
+    color: #B8202E;
 }
 
 .Beheerder_inloggen {
+    width: 47%;
+    background-color: #FFFFFF;
     height: auto;
     display:flex;
     flex-direction: column;
-    padding: 10%;
-    width: 80%;
+    padding: 5%;
     gap:15px;
+
+    p{
+        margin:10px 0px 10px 0px;
+    }
+
+    a{
+        margin:10px 0px 10px 0px;
+
+        &:link{
+            color: #B8202E;
+            text-decoration: none;
+        }
+
+        &:visited{
+            color: #B8202E;
+        }
+    }
+
+    .TextArea {
+        color: black;
+        font-size: 20px;
+        padding:30px 25px 30px 25px;
+        border-radius: 20px;
+        background-color: $secondary_color;
+        gap:10px;
+        margin:20px 0px 20px 0px;
+    }
 }
 
-.Page{
-    display:flex;
-}
+
 
 h1 {
     margin: 0px;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
+    color: white;
+    font-size: 40px;
 }
 
 h2{
     margin:0px;
     margin-bottom: 15px;
     font-weight: normal;
+}
+
+h3{
+    margin: 0px;
+    color: $primary_color;
+    font-size: 40px;
 }
 
 p{
