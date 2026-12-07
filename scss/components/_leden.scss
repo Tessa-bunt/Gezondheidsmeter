@@ -1,0 +1,62 @@
+@use '../global/variables' as *;
+
+
+.team-admin-content{
+
+    .Search{
+        display:flex;
+        gap:20px;
+
+        input{
+            width:70%;
+            border:none;
+            border-radius:20px;
+            padding: 15px;
+        }
+    }
+
+    .leden_area{
+        background-color: white;
+        padding: 25px;
+        border-radius: 20px;
+        display:flex;
+        flex-direction: column;
+
+        h1{
+            font-size: 2em;
+            font-weight: normal;
+        }
+
+        .Leden{
+            background-color: white;
+            border-radius: 20px;
+
+            .categories{
+                display:grid;
+                grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+                background-color: $secondary_color;
+                padding:20px;
+                border-radius: 10px;
+            }
+
+            .Elements{
+                display:grid;
+                grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+                padding:20px;
+            }
+        }
+    }
+
+    .invite{
+        display:flex;
+        flex-direction:column;
+        border-radius: 20px;
+        background-color:$champagne;
+        padding: 25px;
+
+         h1{
+            font-size: 2em;
+            font-weight: normal;
+        }
+    }
+}

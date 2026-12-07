@@ -1,8 +1,16 @@
 @use 'typography' as *;
 
+$primary_color: #174B3D;
+$primary_colorB: #276453;
+$secondary_color: #E5EEE7;
+$secondary_colorB: #F4F7F3;
+$Background: #e5eee7;
+$red: #B8202E;
+$champagne: #F8F0DE;
+
 :root{
     //colors
-    --primary-color-1: #FFBF0A;
+    --primary-color-1: #174B3D;
     --primary-color-2: #1D1D1D;
     --color-white: #ffffff;
     --black-color: #000000;
