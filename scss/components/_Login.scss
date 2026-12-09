@@ -2,23 +2,23 @@
 
 $PrimaryColorB: #276453;
 
-body{
+body {
     margin: 0px;
 }
 
-.LoginPage{
-    display:flex;
+.LoginPage {
+    display: flex;
 }
 
-.Merkpaneel{
+.Merkpaneel {
     width: 33%;
-    height:900px;
+    height: 900px;
     background-color: $primary_color;
-    display:flex;
+    display: flex;
     flex-direction: column;
     padding: 5%;
-    gap:15px;
-    color:white;
+    gap: 15px;
+    color: white;
 
     h1 {
         margin: 0px;
@@ -27,8 +27,8 @@ body{
         font-size: 40px;
     }
 
-    p{
-        color:white;
+    p {
+        color: white;
         font-size: 20px;
         font-weight: light;
         margin: 20px 0px 20px 0px;
@@ -37,15 +37,43 @@ body{
     .TextArea {
         color: white;
         font-size: 20px;
-        padding:30px 25px 30px 25px;
+        padding: 30px 25px 30px 25px;
         border-radius: 20px;
         background-color: $primary_colorB;
-        gap:10px;
-        margin:20px 0px 20px 0px;
+        gap: 10px;
+        margin: 20px 0px 20px 0px;
+    }
+
+    h1 {
+        margin: 0px;
+        margin-bottom: 20px;
+        color: white;
+        font-size: 40px;
+    }
+
+    h2 {
+        margin: 0px;
+        margin-bottom: 15px;
+        font-weight: normal;
+    }
+
+    h3 {
+        margin: 0px;
+        color: $primary_color;
+        font-size: 40px;
+    }
+
+    p {
+        margin: 0px;
+    }
+
+    h4 {
+        font-size: 70px;
+        margin: 0px;
     }
 }
 
-.Alt{
+.Alt {
     color: #B8202E;
 }
 
@@ -53,24 +81,24 @@ body{
     width: 47%;
     background-color: #FFFFFF;
     height: auto;
-    display:flex;
+    display: flex;
     flex-direction: column;
     padding: 5%;
-    gap:15px;
+    gap: 15px;
 
-    p{
-        margin:10px 0px 10px 0px;
+    p {
+        margin: 10px 0px 10px 0px;
     }
 
-    a{
-        margin:10px 0px 10px 0px;
+    a {
+        margin: 10px 0px 10px 0px;
 
-        &:link{
+        &:link {
             color: #B8202E;
             text-decoration: none;
         }
 
-        &:visited{
+        &:visited {
             color: #B8202E;
         }
     }
@@ -78,40 +106,10 @@ body{
     .TextArea {
         color: black;
         font-size: 20px;
-        padding:30px 25px 30px 25px;
+        padding: 30px 25px 30px 25px;
         border-radius: 20px;
         background-color: $secondary_color;
-        gap:10px;
-        margin:20px 0px 20px 0px;
+        gap: 10px;
+        margin: 20px 0px 20px 0px;
     }
-}
-
-
-
-h1 {
-    margin: 0px;
-    margin-bottom: 20px;
-    color: white;
-    font-size: 40px;
-}
-
-h2{
-    margin:0px;
-    margin-bottom: 15px;
-    font-weight: normal;
-}
-
-h3{
-    margin: 0px;
-    color: $primary_color;
-    font-size: 40px;
-}
-
-p{
-    margin:0px;
-}
-
-h4{
-    font-size: 70px;
-    margin:0px;
 }
