@@ -15,7 +15,9 @@ class UserController
 
     public function logout()
     {
-        $this->userService->logout();
+        $body = json_decode(file_get_contents('php://input'), true);
+
+        $this->userService->logout($body['session_id'] ?? null);
         $this->json(null, 204);
     }
 
@@ -82,7 +84,7 @@ class UserController
         return $this->json($updated);
     }
 
- 
+
 
     private function json(mixed $body, int $status = 200)
     {
@@ -112,6 +114,4 @@ class UserController
         }
         return $this->json($user);
     }
-
-
 }
