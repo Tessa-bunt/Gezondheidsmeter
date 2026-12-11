@@ -1,5 +1,9 @@
 <?php
 $activePage = 'overzicht';
+
+require_once __DIR__ . '/../src/bootstrap.php';
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,7 +19,7 @@ $activePage = 'overzicht';
 
         <main class="team-admin-content">
             <div class="Contextbalk">
-                <div class="directory">
+                <div class="BreadCrumb">
                     <p>TEAMBEHEER / [TEAM NAAM]</p>
                     <p>[Naam] · Team admin</p>
                 </div>

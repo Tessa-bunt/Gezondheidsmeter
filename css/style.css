@@ -6,47 +6,135 @@
   font-family: "Poppins";
   src: url("../../fonts/Poppins (2)/Poppins-Regular.ttf");
 }
-:root {
-  --primary-color-1: #174B3D;
-  --primary-color-2: #1D1D1D;
-  --color-white: #ffffff;
-  --black-color: #000000;
-  --accent-color-1: #ffb703;
-  --accent-color-2: #cccccc;
-  --accent-color-3: #ffec3e;
-  --accent-color-4: grey;
-  --accent-color-5: #252F36;
-  --form-color: #F5FBFF;
-  --text-shadow: rgba(0, 0, 0, 0.6);
-  --font-roboto-reg: '';
-  --font-roboto-bold: '';
-  --font-size-1: 6.25rem;
-  --font-size-2: 1.5rem;
-  --font-size-3: 1rem;
-  --font-size-4: 2rem;
-  --font-size-5: 2.5rem;
-  --font-size-6: 1.75rem;
-  --font-size-7: 1.25rem;
-  --font-size-8: 4.5rem;
-  --font-size-9: 0.7rem;
-  --font-size-10: 3.5rem;
-  --font-size-11: 0.9rem;
-  --font-size-12: 0.6rem;
-  --font-size-13: 0.8rem;
-  --font-weight-1: 700;
-  --font-weight-2: 600;
-  --font-weight-3: 500;
+.Alt {
+  color: #B8202E;
+  margin: 0px;
 }
 
-body {
+.SubText {
+  color: #174B3D;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.team-admin-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2em;
+}
+.team-admin-content h1 {
+  color: #174B3D;
+  font-size: 3em;
   margin: 0px;
+}
+.team-admin-content .BreadCrumb {
+  display: flex;
+  justify-content: space-between;
+}
+.team-admin-content .BreadCrumb p {
+  margin: 0px;
+}
+.team-admin-content .DropDown {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+.team-admin-content .info_area_A {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+.team-admin-content .info_area_A div {
+  width: 29%;
+  background-color: white;
+  padding: 25px;
+  border-radius: 20px;
+}
+.team-admin-content .info_area_A div h1 {
+  margin: 1rem 0rem 1rem 0rem;
+  color: #174B3D;
+  font-size: 2.7em;
+}
+.team-admin-content .info_area_B {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+.team-admin-content .info_area_B .team_graph {
+  width: 65%;
+  background-color: white;
+  padding: 25px;
+  border-radius: 20px;
+}
+.team-admin-content .info_area_B h1 {
+  margin: 0.7rem 0rem 1.5rem 0rem;
+  color: #174B3D;
+  font-size: 2.7em;
+}
+.team-admin-content .info_area_B .graph_area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.team-admin-content .info_area_B .graph {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+.team-admin-content .info_area_B .Bar {
+  background: #E5EEE7;
+  height: 1rem;
+  width: 50%;
+  border-radius: 20px;
+}
+.team-admin-content .info_area_B .PercentBar_A {
+  width: 68%;
+  height: 1rem;
+  border-radius: 20px;
+  background-color: yellow;
+}
+.team-admin-content .info_area_B .PercentBar_B {
+  width: 48%;
+  height: 1rem;
+  border-radius: 20px;
+  background-color: yellow;
+}
+.team-admin-content .info_area_B .info {
+  width: 25%;
+  background-color: #174B3D;
+  color: white;
+  padding: 25px;
+  border-radius: 20px;
+}
+.team-admin-content .info_area_B .info h1 {
+  margin: 0.7rem 0rem 1.5rem 0rem;
+  color: white;
+  font-size: 3rem;
+}
+.team-admin-content .info_area_B .info p {
+  margin: 1rem;
+}
+.team-admin-content .groups {
+  background-color: white;
+  padding: 25px;
+  border-radius: 20px;
+}
+.team-admin-content .groups .categories {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  background-color: #E5EEE7;
+  padding: 20px;
+  border-radius: 10px;
+}
+.team-admin-content .groups .Elements {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  padding: 20px;
 }
 
 .LoginPage {
   display: flex;
 }
-
-.Merkpaneel {
+.LoginPage .Merkpaneel {
   width: 33%;
   height: 900px;
   background-color: #174B3D;
@@ -56,19 +144,22 @@ body {
   gap: 15px;
   color: white;
 }
-.Merkpaneel h1 {
-  margin: 0px;
-  margin-bottom: 40px;
-  color: white;
-  font-size: 40px;
+.LoginPage .Merkpaneel .Logo {
+  margin-bottom: 2em;
 }
-.Merkpaneel p {
+.LoginPage .Merkpaneel h1 {
+  margin: 0px;
+  margin-bottom: 20px;
+  color: white;
+  font-size: 4em;
+}
+.LoginPage .Merkpaneel p {
   color: white;
   font-size: 20px;
   font-weight: light;
   margin: 20px 0px 20px 0px;
 }
-.Merkpaneel .TextArea {
+.LoginPage .Merkpaneel .TextArea {
   color: white;
   font-size: 20px;
   padding: 30px 25px 30px 25px;
@@ -106,6 +197,7 @@ body {
 }
 
 .Beheerder_inloggen {
+.LoginPage .Beheerder_inloggen {
   width: 47%;
   background-color: #FFFFFF;
   height: auto;
@@ -114,27 +206,314 @@ body {
   padding: 5%;
   gap: 15px;
 }
-.Beheerder_inloggen p {
+.LoginPage .Beheerder_inloggen p {
   margin: 10px 0px 10px 0px;
 }
-.Beheerder_inloggen a {
+.LoginPage .Beheerder_inloggen a {
   margin: 10px 0px 10px 0px;
 }
-.Beheerder_inloggen a:link {
+.LoginPage .Beheerder_inloggen a:link {
   color: #B8202E;
   text-decoration: none;
 }
-.Beheerder_inloggen a:visited {
+.LoginPage .Beheerder_inloggen a:visited {
   color: #B8202E;
 }
-.Beheerder_inloggen .TextArea {
-  color: black;
+.LoginPage .Beheerder_inloggen .TextArea {
+  color: #174B3D;
   font-size: 20px;
   padding: 30px 25px 30px 25px;
   border-radius: 20px;
   background-color: #E5EEE7;
   gap: 10px;
   margin: 20px 0px 20px 0px;
+}
+.LoginPage h1 {
+  margin: 0px;
+  margin-bottom: 20px;
+  color: white;
+  font-size: 40px;
+}
+.LoginPage h2 {
+  margin: 0px;
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+.LoginPage h3 {
+  margin: 0px;
+  color: #174B3D;
+  font-size: 40px;
+}
+.LoginPage p {
+  margin: 0px;
+}
+.LoginPage h4 {
+  font-size: 70px;
+  margin: 0px;
+}
+
+.team-admin-content .Search {
+  display: flex;
+  gap: 20px;
+}
+.team-admin-content .Search input {
+  width: 70%;
+  border: none;
+  border-radius: 20px;
+  padding: 15px;
+}
+.team-admin-content .leden_area {
+  background-color: white;
+  padding: 25px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.team-admin-content .leden_area h1 {
+  font-size: 2em;
+  font-weight: normal;
+}
+.team-admin-content .leden_area .Leden {
+  background-color: white;
+  border-radius: 20px;
+  height: 40rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.team-admin-content .leden_area .Leden .categories {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  background-color: #E5EEE7;
+  padding: 20px;
+  border-radius: 10px;
+}
+.team-admin-content .leden_area .Leden .Elements {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  padding: 20px;
+}
+.team-admin-content .leden_area .Leden .pagination {
+  display: flex;
+  gap: 1rem;
+  padding: 20px;
+}
+.team-admin-content .leden_area .Leden .PageBtn {
+  border: none;
+  background-color: white;
+  font-size: 1rem;
+  padding: 0px 1rem 0px 1rem;
+}
+.team-admin-content .leden_area .Leden .PageBtn:hover {
+  cursor: pointer;
+}
+.team-admin-content .leden_area .Leden .PageBtn:active {
+  cursor: context-menu;
+}
+.team-admin-content .invite {
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  background-color: #F8F0DE;
+  padding: 25px;
+}
+.team-admin-content .invite h1 {
+  font-size: 2em;
+  font-weight: normal;
+}
+
+.super-admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.super-admin-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.super-admin-sidebar {
+  display: flex;
+  flex: 0 0 224px;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 28px 24px;
+  background: #fff;
+  color: #174b3d;
+  font-family: "Poppins", sans-serif;
+}
+.super-admin-sidebar__brand h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.super-admin-sidebar__brand p {
+  margin-top: 30px;
+  color: #49675f;
+  font-size: 0.55rem;
+  font-weight: 600;
+}
+.super-admin-sidebar__role {
+  margin: 30px 0 20px;
+  padding: 17px 12px;
+  border-radius: 22px;
+  background: #e5eee7;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.super-admin-sidebar__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.super-admin-sidebar__links a {
+  display: block;
+  padding: 13px 12px;
+  border-radius: 12px;
+  color: #49675f;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.super-admin-sidebar__links a:hover, .super-admin-sidebar__links a:focus-visible {
+  background: #e5eee7;
+  color: #174b3d;
+}
+.super-admin-sidebar__links a.is-active {
+  background: #e5eee7;
+  color: #174b3d;
+  font-weight: 600;
+}
+.super-admin-sidebar__privacy {
+  margin-top: 28px;
+  padding: 27px 16px 23px;
+  border-radius: 22px;
+  background: #174b3d;
+  color: #fff;
+}
+.super-admin-sidebar__privacy h2 {
+  margin: 0 0 16px;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.super-admin-sidebar__privacy p {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.super-admin-sidebar__logout {
+  align-self: flex-start;
+  margin-top: 30px;
+  color: #c62828;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.super-admin-sidebar__logout:hover, .super-admin-sidebar__logout:focus-visible {
+  text-decoration: underline;
+}
+
+body {
+  background-color: #F4F7F3;
+}
+
+.team-admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.team-admin-content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
+}
+
+.team-admin-sidebar {
+  display: flex;
+  flex: 0 0 224px;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 28px 24px;
+  background: #fff;
+  color: #174B3D;
+  font-family: "Poppins", sans-serif;
+}
+.team-admin-sidebar__brand h1 {
+  color: #174B3D;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+.team-admin-sidebar__brand p {
+  margin-top: 30px;
+  color: #276453;
+  font-size: 0.55rem;
+  font-weight: 600;
+}
+.team-admin-sidebar__role {
+  margin: 30px 0 20px;
+  padding: 17px 12px;
+  border-radius: 22px;
+  background: #e5eee7;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.team-admin-sidebar__links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.team-admin-sidebar__links a {
+  display: block;
+  padding: 13px 12px;
+  border-radius: 12px;
+  color: #276453;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.team-admin-sidebar__links a:hover, .team-admin-sidebar__links a:focus-visible {
+  background: #e5eee7;
+  color: #174B3D;
+}
+.team-admin-sidebar__links a.is-active {
+  background: #e5eee7;
+  color: #174B3D;
+  font-weight: 600;
+}
+.team-admin-sidebar__privacy {
+  margin-top: 28px;
+  padding: 27px 16px 23px;
+  border-radius: 22px;
+  background: #174B3D;
+  color: #fff;
+}
+.team-admin-sidebar__privacy h2 {
+  margin: 0 0 16px;
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.team-admin-sidebar__privacy p {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+.team-admin-sidebar__logout {
+  align-self: flex-start;
+  margin-top: 30px;
+  color: #B8202E;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.team-admin-sidebar__logout:hover, .team-admin-sidebar__logout:focus-visible {
+  text-decoration: underline;
 }
 
 .btn {
@@ -154,12 +533,12 @@ body {
   background-color: #B8202E;
   text-align: center;
   width: 100%;
-  padding: 10px 0% 10px 0%;
+  padding: 15px 0% 15px 0%;
   color: white;
   align-self: center;
   border-radius: 10px;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 0.7rem;
   border: none;
 }
 .btn__primary:hover {
@@ -169,23 +548,23 @@ body {
 .btn__primary:active {
   transform: scale(0.98);
 }
-.btn__Small {
+.btn__small {
   background-color: #B8202E;
   text-align: center;
   width: 30%;
-  padding: 10px 0% 10px 0%;
+  padding: 15px 0% 15px 0%;
   color: white;
   align-self: center;
   border-radius: 10px;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 0.7rem;
   border: none;
 }
-.btn__Small:hover {
+.btn__small:hover {
   background-color: #8d1723;
   cursor: pointer;
 }
-.btn__Small:active {
+.btn__small:active {
   transform: scale(0.98);
 }
 .btn__invite {
@@ -196,7 +575,7 @@ body {
   align-self: center;
   border-radius: 10px;
   font-weight: bold;
-  font-size: 16px;
+  font-size: 0.7rem;
   border: none;
 }
 .btn__invite:hover {
@@ -228,6 +607,10 @@ label {
 }
 label:hover {
   cursor: pointer;
+}
+
+body {
+  margin: 0px;
 }
 
 .teams-layout {
@@ -2039,3 +2422,4 @@ body {
   font-size: 2em;
   font-weight: normal;
 }
+}/*# sourceMappingURL=style.css.map */

@@ -19,17 +19,96 @@ body {
     padding: 5%;
     gap: 15px;
     color: white;
+.LoginPage{
+    display:flex;
+
+    .Merkpaneel{
+        width: 33%;
+        height:900px;
+        background-color: $primary_color;
+        display:flex;
+        flex-direction: column;
+        padding: 5%;
+        gap:15px;
+        color:white;
+
+        .Logo{
+            margin-bottom: 2em;
+        }
+
+        h1 {
+            margin: 0px;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 4em;
+        }
+
+        p{
+            color:white;
+            font-size: 20px;
+            font-weight: light;
+            margin: 20px 0px 20px 0px;
+        }
+
+        .TextArea {
+            color: white;
+            font-size: 20px;
+            padding:30px 25px 30px 25px;
+            border-radius: 20px;
+            background-color: $primary_colorB;
+            gap:10px;
+            margin:20px 0px 20px 0px;
+        }
+    }
+
+    .Beheerder_inloggen {
+        width: 47%;
+        background-color: #FFFFFF;
+        height: auto;
+        display:flex;
+        flex-direction: column;
+        padding: 5%;
+        gap:15px;
+
+        p{
+            margin:10px 0px 10px 0px;
+        }
+
+        a{
+            margin:10px 0px 10px 0px;
+
+            &:link{
+                color: #B8202E;
+                text-decoration: none;
+            }
+
+            &:visited{
+                color: #B8202E;
+            }
+        }
+
+        .TextArea {
+            color: $primary_color;
+            font-size: 20px;
+            padding:30px 25px 30px 25px;
+            border-radius: 20px;
+            background-color: $secondary_color;
+            gap:10px;
+            margin:20px 0px 20px 0px;
+        }
+    }
+
+
 
     h1 {
         margin: 0px;
-        margin-bottom: 40px;
+        margin-bottom: 20px;
         color: white;
         font-size: 40px;
     }
 
     p {
         color: white;
-        font-size: 20px;
         font-weight: light;
         margin: 20px 0px 20px 0px;
     }
@@ -111,5 +190,24 @@ body {
         background-color: $secondary_color;
         gap: 10px;
         margin: 20px 0px 20px 0px;
+    }
+    h2{
+        margin:0px;
+        font-weight: normal;
+    }
+
+    h3{
+        margin: 0px;
+        color: $primary_color;
+        font-size: 40px;
+    }
+
+    p{
+        margin:0px;
+    }
+
+    h4{
+        font-size: 70px;
+        margin:0px;
     }
 }

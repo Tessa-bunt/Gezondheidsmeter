@@ -1,5 +1,7 @@
 <?php
 $activePage = 'leden';
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,12 +14,12 @@ $activePage = 'leden';
 <body>
     <div class="team-admin-layout">
         <?php require __DIR__ . '/Components/TeamAdminSidebar.php'; ?>
+        <?php require __DIR__ . '/Placeholders/placeholderLeden.php';?>
 
         <main class="team-admin-content">
             <div class="Contextbalk">
-                <div class="directory">
+                <div class="BreadCrumb">
                     <p>TEAMBEHEER / [TEAM NAAM]</p>
-                    <p>[Naam] · Team admin</p>
                 </div>
             </div>
             <p class="Alt">JOUW TEAM IN BEELD</p>
@@ -25,46 +27,39 @@ $activePage = 'leden';
             <p>Beheer lidmaatschappen en uitnodigingen, niet de gezondheid van individuele leden.</p>
             <div class="Search">
                 <input type="text" placeholder="Zoek op naam of e-mailadres…" id="SearchEmail">
-                <button class="btn__Small">+ Lid uitnodigen</button>
+                <button class="btn__small">+ Lid uitnodigen</button>
             </div>
             <div class="leden_area">
                 <h1>Leden · #</h1>
                 <div class="Leden">
-                    <div class="categories">
-                        <p>Groep</p>
-                        <p>Leden</p>
-                        <p>Deelnemers</p>
-                        <p>Gemiddelde</p>
-                        <p>Gemiddelde</p>
-                    </div>
-                    <div class="Elements">
-                        <p>Groep</p>
-                        <p>Leden</p>
-                        <p>Deelnemers</p>
-                        <p>Gemiddelde</p>
-                        <p>Gemiddelde</p>
-                    </div>
-                    <div class="Elements">
-                        <p>Groep</p>
-                        <p>Leden</p>
-                        <p>Deelnemers</p>
-                        <p>Gemiddelde</p>
-                        <p>Gemiddelde</p>
-                    </div>
-                    <div class="Elements">
-                        <p>Groep</p>
-                        <p>Leden</p>
-                        <p>Deelnemers</p>
-                        <p>Gemiddelde</p>
-                        <p>Gemiddelde</p>
-                    </div>
-                    <div class="Elements">
-                        <p>Groep</p>
-                        <p>Leden</p>
-                        <p>Deelnemers</p>
-                        <p>Gemiddelde</p>
-                        <p>Gemiddelde</p>
-                    </div>
+                    <div>
+                        <div class="categories">
+                            <p>Naam</p>
+                            <p>E-mail</p>
+                            <p>Rol</p>
+                            <p>Lidmaatschap</p>
+                            <p>Actie</p>
+                        </div>
+                        <?php
+                            
+                            for ($i = 0; $i <= count($TestArrayUsers) - 1; $i++) {
+                                echo "
+                                    <div class='Elements' id='" . $i + 1 . "'>
+                                        <p>" . $TestArrayUsers[$i][0] . "</p>
+                                        <p>" . $TestArrayUsers[$i][1] . "</p>
+                                        <p>" . $TestArrayUsers[$i][2] . "</p>
+                                        <p>" . $TestArrayUsers[$i][3] . "</p>
+                                        <p>" . $TestArrayUsers[$i][4] . "</p>
+                                    </div>  
+                                ";
+                            }
+                            echo "</div>
+                            <div name='1' class='pagination'>
+                                <p>1–5 van " . count($TestArrayUsers) . " leden<p>";
+                                for ($i = 0; $i < count($TestArrayUsers) / 5; $i++) {
+                                    echo "<input type='button' value=" . $i + 1 . " class='PageBtn'>";
+                                }
+                        ?>
                 </div>
             </div>
             <div class="invite">
@@ -77,3 +72,58 @@ $activePage = 'leden';
     </div>
 </body>
 </html>
+
+<script>
+    const paginationButtonCount = document.querySelectorAll(".PageBtn").length;
+    const pagination = document.querySelector(".pagination");
+
+    let NOElements = 0
+
+    document.querySelectorAll(".Elements").forEach(Element => {
+        NOElements++;
+    });
+
+
+
+    document.querySelectorAll(".PageBtn").forEach(button => {
+        button.addEventListener("click", event => {
+            const clickedValue = event.currentTarget.value;
+            pagination.setAttribute("name", event.currentTarget.value);
+
+            for (let i = 0; i <= paginationButtonCount; i++) {
+                if(clickedValue == i) {
+                    PageShow = clickedValue * 5;
+                    for(let i = 0; i <= NOElements; i++){
+                        Element = document.getElementById(i + 1);
+                        if (PageShow < 6) {
+                            if (i + 1 > PageShow) {
+                                Element.style.display = 'none';
+                            } else {
+                                Element.style.display = 'grid';
+                            }
+                        } else if (PageShow > 5) {
+                            if (i + 1 <= PageShow - 5) {
+                                Element.style.display = 'none';
+                            } else if(i + 1 > PageShow) {
+                                Element.style.display = 'none';
+                            } else {
+                                Element.style.display = 'grid';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+
+    function myFunction() {
+        for (let i = 0; i < NOElements + 1; i++) {
+            Element = document.getElementById(i + 1);
+            if (i + 1 >= 6) {
+                Element.style.display = 'none';
+                console.log("fucntion");
+            }
+        }
+    }
+    myFunction();
+</script>
