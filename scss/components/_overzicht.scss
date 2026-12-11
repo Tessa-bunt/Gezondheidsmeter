@@ -8,125 +8,131 @@
     h1{
         color: $primary_color;
         font-size:3em;
+        margin:0px;
     }
-}
 
-.directory{
-    display:flex;
-    justify-content: space-between;
-}
+    .BreadCrumb{
+        display:flex;
+        justify-content: space-between;
 
-.DropDown{
-    display:flex;
-    width:100%;
-    justify-content: space-between;    
-}
-
-.info_area_A{
-    display:flex;
-    width:100%;
-    justify-content: space-between;
-    div{
-        width:29%;
-        background-color: white;
-        padding:25px;
-        border-radius: 20px;
-
-        h1{
-            margin:1rem 0rem 1rem 0rem;
-            color: $primary_color;
-            font-size:2.7em;
+        p{
+            margin:0px;
         }
     }
-}
 
-.info_area_B{
-    display:flex;
-    width:100%;
-    justify-content: space-between;
-
-    .team_graph{
-        width:65%;
-        background-color: white;
-        padding:25px;
-        border-radius: 20px;
-    }
-
-    h1{
-        margin:0.7rem 0rem 1.5rem 0rem;
-        color: $primary_color;
-        font-size:2.7em;
-    }
-
-    .graph_area{
+    .DropDown{
         display:flex;
-        flex-direction: column;
-        gap:1.5rem;
+        width:100%;
+        justify-content: space-between;    
     }
 
-    .graph{
+    .info_area_A{
         display:flex;
-        width: 100%;
+        width:100%;
         justify-content: space-between;
+        div{
+            width:29%;
+            background-color: white;
+            padding:25px;
+            border-radius: 20px;
+
+            h1{
+                margin:1rem 0rem 1rem 0rem;
+                color: $primary_color;
+                font-size:2.7em;
+            }
+        }
     }
 
-    .Bar{
-        background: $secondary_color;
-        height:1rem;
-        width:50%;
-        border-radius: 20px;
+    .info_area_B{
+        display:flex;
+        width:100%;
+        justify-content: space-between;
 
-    }
-
-    .PercentBar_A{
-        width:68%;
-        height:1rem;
-        border-radius: 20px;
-        background-color:yellow;
-    }
-
-    .PercentBar_B{
-        width:48%;
-        height:1rem;
-        border-radius: 20px;
-        background-color:yellow;
-    }
-
-    .info{
-        width:25%;
-        background-color: $primary_color;
-        color:white;
-        padding:25px;
-        border-radius: 20px;
+        .team_graph{
+            width:65%;
+            background-color: white;
+            padding:25px;
+            border-radius: 20px;
+        }
 
         h1{
             margin:0.7rem 0rem 1.5rem 0rem;
-            color: white;
-            font-size:3rem;
+            color: $primary_color;
+            font-size:2.7em;
         }
 
-        p{
-            margin:1rem;
+        .graph_area{
+            display:flex;
+            flex-direction: column;
+            gap:1.5rem;
+        }
+
+        .graph{
+            display:flex;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .Bar{
+            background: $secondary_color;
+            height:1rem;
+            width:50%;
+            border-radius: 20px;
+
+        }
+
+        .PercentBar_A{
+            width:68%;
+            height:1rem;
+            border-radius: 20px;
+            background-color:yellow;
+        }
+
+        .PercentBar_B{
+            width:48%;
+            height:1rem;
+            border-radius: 20px;
+            background-color:yellow;
+        }
+
+        .info{
+            width:25%;
+            background-color: $primary_color;
+            color:white;
+            padding:25px;
+            border-radius: 20px;
+
+            h1{
+                margin:0.7rem 0rem 1.5rem 0rem;
+                color: white;
+                font-size:3rem;
+            }
+
+            p{
+                margin:1rem;
+            }
+        }
+    }
+
+    .groups{
+        background-color: white;
+        padding:25px;
+        border-radius: 20px;
+
+        .categories{
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            background-color: $secondary_color;
+            padding:20px;
+            border-radius: 10px;
+        }
+
+        .Elements{
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            padding:20px;
         }
     }
 }
 
-.groups{
-    background-color: white;
-    padding:25px;
-    border-radius: 20px;
-
-    .categories{
-        display:grid;
-        grid-template-columns: 1fr 1fr 1fr 1fr;
-        background-color: $secondary_color;
-        padding:20px;
-        border-radius: 10px;
-    }
-
-    .Elements{
-        display:grid;
-        grid-template-columns: 1fr 1fr 1fr 1fr;
-        padding:20px;
-    }
-}

@@ -30,6 +30,10 @@
         .Leden{
             background-color: white;
             border-radius: 20px;
+            height: 40rem;
+            display:flex;
+            flex-direction: column;
+            justify-content: space-between;
 
             .categories{
                 display:grid;
@@ -43,6 +47,26 @@
                 display:grid;
                 grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
                 padding:20px;
+            }
+
+            .pagination{
+                display:flex;
+                gap: 1rem;
+                padding:20px;
+            }
+            .PageBtn{
+                border: none;
+                background-color:white;
+                font-size: 1rem;
+                padding:0px 1rem 0px 1rem;
+
+                &:hover{
+                    cursor:pointer;
+                }
+
+                &:active{
+                    cursor:context-menu;
+                }
             }
         }
     }
