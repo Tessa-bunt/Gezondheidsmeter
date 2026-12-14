@@ -62,11 +62,19 @@ class UserService
         return $user;
     }
 
-    public function logout()
+    public function logout($sessionId = null)
     {
-        session_unset();
-        session_destroy();
+        $bearerToken = getallheaders()['Authorization'] ?? null;
+
+        if (empty($bearerToken) || empty($sessionId)) {
+            throw new Exception('Ongeldig verzoek.', 400);
+        }
+
+        $accessToken = str_replace('Bearer ', '', $bearerToken);
+        $this->userRepository->deleteSession($sessionId, $accessToken);
     }
+
+
 
 
     public function requireUser()
@@ -81,10 +89,13 @@ class UserService
 
     public function currentUser()
     {
-        if (empty($_SESSION['user_id'])) {
+        $bearerToken = getallheaders()['Authorization'] ?? null;
+
+        if (empty($bearerToken)) {
             return null;
         }
-        return $this->userRepository->findById((string) $_SESSION['user_id']);
+        $accessToken = str_replace('Bearer ', '', $bearerToken);
+        return $this->userRepository->findSessionByAccessToken($accessToken);
     }
 
     // partij past zichzelf aan

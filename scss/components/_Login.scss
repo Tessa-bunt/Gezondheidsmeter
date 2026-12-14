@@ -1,6 +1,5 @@
 @use '../global/variables' as *;
 
-<<<<<<< HEAD
 .LoginPage{
     display:flex;
 
@@ -81,7 +80,6 @@
     }
 
 
-=======
 $PrimaryColorB: #276453;
 
 body {
@@ -101,7 +99,6 @@ body {
     padding: 5%;
     gap: 15px;
     color: white;
->>>>>>> Frontend-SuperAdmin
 
     h1 {
         margin: 0px;
@@ -109,8 +106,6 @@ body {
         color: white;
         font-size: 40px;
     }
-
-<<<<<<< HEAD
     h2{
         margin:0px;
         margin-bottom: 15px;
@@ -131,7 +126,6 @@ body {
         font-size: 70px;
         margin:0px;
     }
-=======
     p {
         color: white;
         font-size: 20px;
@@ -217,5 +211,5 @@ body {
         gap: 10px;
         margin: 20px 0px 20px 0px;
     }
->>>>>>> Frontend-SuperAdmin
+}
 }
