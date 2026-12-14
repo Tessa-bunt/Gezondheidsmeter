@@ -25,5 +25,6 @@ $router = new \Bramus\Router\Router();
 // Define routes
 $router->get('/me', fn() => $userController->me());
 $router->post('/login', fn() => $userController->login($body));
+$router->post('/logout', fn() => $userController->logout());
 // Run it!
 $router->run();
