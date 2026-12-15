@@ -32,7 +32,6 @@ $articles = [
             </header>
 
             <section class="articles-intro" aria-labelledby="articles-title">
-                <p class="articles-eyebrow">Kennis &amp; inspiratie</p>
                 <h1 id="articles-title">Goede tips beginnen hier.</h1>
                 <p>Schrijf, orden en publiceer artikelen voor de gebruikers van de gezondheidsmeter.</p>
             </section>
@@ -52,14 +51,14 @@ $articles = [
                 </article>
             </section>
 
-            <form class="articles-toolbar" role="search">
+            <div class="articles-toolbar" role="search">
                 <label class="articles-search">
                     <span class="visually-hidden">Zoek artikelen</span>
-                    <input type="search" placeholder="Zoek artikel..." aria-label="Zoek artikel">
+                    <input type="search" placeholder="Zoek artikel..." aria-label="Zoek artikel" data-article-search>
                 </label>
                 <label class="articles-filter">
                     <span class="visually-hidden">Filter op thema</span>
-                    <select aria-label="Filter op thema">
+                    <select aria-label="Filter op thema" data-article-theme>
                         <option>Alle thema's</option>
                         <option>Roken &amp; drugs</option>
                         <option>Slaap</option>
@@ -71,14 +70,14 @@ $articles = [
                 </label>
                 <label class="articles-filter">
                     <span class="visually-hidden">Filter op status</span>
-                    <select aria-label="Filter op status">
+                    <select aria-label="Filter op status" data-article-status>
                         <option>Alle statussen</option>
                         <option>Gepubliceerd</option>
                         <option>Concept</option>
                     </select>
                 </label>
                 <a class="articles-button" href="artikel-bewerken.php?nieuw=1">+ Nieuw artikel</a>
-            </form>
+            </div>
 
             <section class="articles-table-card" aria-label="Artikelen">
                 <div class="articles-table-scroll">
@@ -95,7 +94,7 @@ $articles = [
                         </thead>
                         <tbody>
                             <?php foreach ($articles as $index => $article): ?>
-                                <tr>
+                                <tr data-article-row data-theme="<?= htmlspecialchars($article['theme'], ENT_QUOTES, 'UTF-8') ?>" data-status="<?= htmlspecialchars($article['status'], ENT_QUOTES, 'UTF-8') ?>">
                                     <td>
                                         <span class="articles-thumbnail articles-thumbnail--<?= htmlspecialchars($article['image'], ENT_QUOTES, 'UTF-8') ?>" role="img" aria-label="Afbeelding bij <?= htmlspecialchars($article['title'], ENT_QUOTES, 'UTF-8') ?>"></span>
                                     </td>
@@ -109,7 +108,7 @@ $articles = [
                         </tbody>
                     </table>
                 </div>
-                <p class="articles-count">6 artikelen · Toon 10 per pagina</p>
+                <p class="articles-count" data-article-count>6 artikelen · Toon 10 per pagina</p>
             </section>
 
             <aside class="articles-tip">
@@ -118,5 +117,6 @@ $articles = [
             </aside>
         </main>
     </div>
+    <script src="../js/superadmin-pages.js" defer></script>
 </body>
 </html>

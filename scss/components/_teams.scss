@@ -76,7 +76,7 @@ $teams-heading-size: 2rem;
     span { color: $muted; font-size: $teams-body-size; }
 }
 
-.teams-toolbar { display: flex; gap: 10px; margin-top: 12px; }
+.teams-toolbar { display: flex; gap: 10px; margin-top: 12px; align-items: center;}
 .teams-search { flex: 1; }
 .teams-search input {
     width: 100%;

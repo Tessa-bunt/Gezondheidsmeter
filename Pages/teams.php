@@ -24,7 +24,6 @@ $activePage = 'teams';
             </header>
 
             <section class="teams-page__intro">
-                <p class="teams-page__eyebrow">Platformbeheer</p>
                 <h1 id="teams-page-title">Alle teams. Eén overzicht.</h1>
                 <p>Beheer organisaties, teambeheerders en toegang tot de gezondheidsmeter.</p>
             </section>
@@ -50,14 +49,14 @@ $activePage = 'teams';
             <div class="teams-toolbar">
                 <label class="teams-search">
                     <span class="visually-hidden">Zoek op team of organisatie</span>
-                    <input type="search" placeholder="Zoek op team of organisatie...">
+                    <input type="search" placeholder="Zoek op team of organisatie..." data-team-search>
                 </label>
-                <button class="teams-button" type="button">+ Nieuw team</button>
+                <button class="teams-button" type="button" data-open-dialog="new-team-dialog">+ Nieuw team</button>
             </div>
 
             <section class="teams-table-card">
                 <div class="teams-table-scroll">
-                    <table class="teams-table">
+                    <table class="teams-table" data-team-table>
                         <thead>
                             <tr>
                                 <th scope="col">Team</th>
@@ -68,28 +67,28 @@ $activePage = 'teams';
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
+                            <tr data-team-row>
                                 <th scope="row">Hogeschool Utrecht</th>
                                 <td>Sanne de Vries</td>
                                 <td>128</td>
                                 <td>Actief</td>
                                 <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
                             </tr>
-                            <tr>
+                            <tr data-team-row>
                                 <th scope="row">Studio Noord</th>
                                 <td>David Meijer</td>
                                 <td>42</td>
                                 <td>Actief</td>
                                 <td><a href="#team-studio-noord">Beheren</a></td>
                             </tr>
-                            <tr>
+                            <tr data-team-row>
                                 <th scope="row">ROC Midden</th>
                                 <td>Fatima El Idrissi</td>
                                 <td>310</td>
                                 <td>Actief</td>
                                 <td><a href="#team-roc-midden">Beheren</a></td>
                             </tr>
-                            <tr>
+                            <tr data-team-row>
                                 <th scope="row">Gemeente Amersfoort</th>
                                 <td>Eva de Groot</td>
                                 <td>85</td>
@@ -99,37 +98,31 @@ $activePage = 'teams';
                         </tbody>
                     </table>
                 </div>
-                <nav class="teams-pagination" aria-label="Paginering">
-                    <span>1–4 van 24 teams</span>
-                    <div>
-                        <a href="#vorige-pagina" aria-label="Vorige pagina">‹</a>
-                        <a class="is-current" href="#pagina-1" aria-current="page">1</a>
-                        <a href="#pagina-2">2</a>
-                        <a href="#pagina-3">3</a>
-                        <span aria-hidden="true">…</span>
-                        <a href="#pagina-6">6</a>
-                        <a href="#volgende-pagina" aria-label="Volgende pagina">›</a>
-                    </div>
-                </nav>
+                <p class="teams-pagination" data-team-count>1–4 van 24 teams</p>
             </section>
+            <p class="sa-editor-status" role="status" data-team-status hidden></p>
 
-            <section class="teams-bottom">
-                <form class="teams-create-card">
-                    <h2>Nieuw team</h2>
-                    <label for="team-name">Teamnaam</label>
-                    <input id="team-name" name="team-name" type="text" placeholder="Bijvoorbeeld ROC Oost">
-                    <label for="team-admin-email">E-mail team admin</label>
-                    <input id="team-admin-email" name="team-admin-email" type="email" placeholder="beheerder@organisatie.nl">
-                    <button class="teams-button" type="button">Team maken en admin uitnodigen</button>
-                </form>
-
-                <aside class="teams-privacy-card">
-                    <h2>Toegang beheren.<br>Niet meekijken.</h2>
-                    <p>Je beheert alle teams, de vragen en artikelen. Ook als super admin zie je geen individuele gezondheidsgegevens.</p>
-                    <p>Team pauzeren of verwijderen vraagt om een bevestiging. Teamleden worden geïnformeerd.</p>
-                </aside>
-            </section>
+            <aside class="teams-privacy-card">
+                <h2>Toegang beheren.<br>Niet meekijken.</h2>
+                <p>Je beheert alle teams, de vragen en artikelen. Ook als super admin zie je geen individuele gezondheidsgegevens.</p>
+                <p>Team pauzeren of verwijderen vraagt om een bevestiging. Teamleden worden geïnformeerd.</p>
+            </aside>
         </main>
     </div>
+
+    <dialog class="sa-dialog" id="new-team-dialog" aria-labelledby="new-team-title">
+        <form class="sa-dialog__form" data-team-form>
+            <h2 id="new-team-title">Nieuw team</h2>
+            <p>Maak een team aan en nodig de teambeheerder uit.</p>
+            <label for="team-name">Teamnaam</label>
+            <input id="team-name" name="team-name" type="text" placeholder="Bijvoorbeeld ROC Oost" required>
+            <label for="team-admin-email">E-mail team admin</label>
+            <input id="team-admin-email" name="team-admin-email" type="email" placeholder="beheerder@organisatie.nl" required>
+            <button class="teams-button" type="submit">Team maken en admin uitnodigen</button>
+            <button class="sa-dialog__cancel" type="button" data-close-dialog>Annuleren</button>
+        </form>
+    </dialog>
+
+    <script src="../js/superadmin-pages.js" defer></script>
 </body>
 </html>

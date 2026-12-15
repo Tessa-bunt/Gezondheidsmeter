@@ -22,7 +22,7 @@ if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
 // Create Router instance
 $router = new \Bramus\Router\Router();
 
-$scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+// $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
 // $basePath = str_ends_with($scriptName, 'index.php') ? rtrim(dirname($scriptName), '/\\') : '';
 
 // // Tijdelijk: ga vanaf / naar de loginpagina

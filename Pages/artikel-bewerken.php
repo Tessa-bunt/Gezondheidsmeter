@@ -28,7 +28,6 @@ $articleTitle = $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen met stoppen.';
             <a class="articles-back-link" href="artikelen.php">‹ Terug naar artikelen</a>
 
             <section class="articles-editor-intro" aria-labelledby="article-title">
-                <p class="articles-eyebrow"><?= $isNewArticle ? 'Nieuw artikel' : 'Artikel bewerken' ?></p>
                 <h1 id="article-title"><?= htmlspecialchars($articleTitle, ENT_QUOTES, 'UTF-8') ?></h1>
                 <?php if (!$isNewArticle): ?>
                     <p>Gepubliceerd · Roken &amp; drugs · Redactie Vitaal</p>
@@ -36,28 +35,29 @@ $articleTitle = $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen met stoppen.';
             </section>
 
             <div class="articles-editor-actions">
-                <button class="articles-button articles-button--soft" type="button">Wijzigingen opslaan</button>
-                <a class="articles-button articles-button--soft" href="#article-preview">Voorbeeld bekijken</a>
-                <button class="articles-button" type="button">Publiceer wijzigingen</button>
+                <button class="articles-button articles-button--soft" type="button" data-save-article>Wijzigingen opslaan</button>
+                <button class="articles-button" type="button" data-publish-article>Publiceer wijzigingen</button>
             </div>
+            <p class="sa-editor-status" role="status" data-article-status-message></p>
 
             <div class="articles-editor-grid">
                 <section class="articles-form-card" aria-label="Artikelinhoud">
                     <label class="articles-field" for="article-name">
                         <span>Titel</span>
-                        <input id="article-name" type="text" value="<?= $isNewArticle ? '' : 'Klein beginnen met stoppen.' ?>" placeholder="Geef je artikel een titel">
+                        <input id="article-name" data-article-title type="text" value="<?= $isNewArticle ? '' : 'Klein beginnen met stoppen.' ?>" placeholder="Geef je artikel een titel" required>
                     </label>
 
                     <label class="articles-field" for="article-intro">
                         <span>Introductie</span>
-                        <textarea id="article-intro" rows="2" placeholder="Korte introductie voor je artikel"><?= $isNewArticle ? '' : 'Een rookvrij leven begint niet met perfect zijn, maar met één haalbare stap.' ?></textarea>
+                        <textarea id="article-intro" data-article-intro rows="2" placeholder="Korte introductie voor je artikel"><?= $isNewArticle ? '' : 'Een rookvrij leven begint niet met perfect zijn, maar met één haalbare stap.' ?></textarea>
                     </label>
 
                     <div class="articles-field">
                         <span>Banner / previewafbeelding *</span>
-                        <div class="articles-banner articles-banner--forest" role="img" aria-label="Voorbeeldafbeelding van twee mensen die wandelen in het bos"></div>
+                        <div class="articles-banner articles-banner--forest" data-article-banner role="img" aria-label="Voorbeeldafbeelding van twee mensen die wandelen in het bos"></div>
                         <div class="articles-image-controls">
-                            <button class="articles-button articles-button--soft" type="button">Afbeelding vervangen</button>
+                            <button class="articles-button articles-button--soft" type="button" data-choose-article-image>Afbeelding vervangen</button>
+                            <input class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp" data-article-image-input>
                             <p>JPG, PNG of WebP · bij voorkeur 1600 × 900 px (16:9)</p>
                         </div>
                         <p class="articles-help">Verplicht bij publicatie. Dezelfde afbeelding verschijnt als banner en als preview in het artikeloverzicht.</p>
@@ -65,20 +65,20 @@ $articleTitle = $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen met stoppen.';
 
                     <label class="articles-field" for="article-alt">
                         <span>Alt-tekst</span>
-                        <input id="article-alt" type="text" value="<?= $isNewArticle ? '' : 'Twee mensen wandelen samen over een groen bospad.' ?>" placeholder="Beschrijf de afbeelding">
+                        <input id="article-alt" data-article-alt type="text" value="<?= $isNewArticle ? '' : 'Twee mensen wandelen samen over een groen bospad.' ?>" placeholder="Beschrijf de afbeelding">
                     </label>
 
                     <div class="articles-field">
                         <span>Artikeltekst</span>
                         <div class="articles-rich-editor">
                             <div class="articles-rich-toolbar" aria-label="Tekstopmaak">
-                                <button type="button" aria-label="Vet"><strong>B</strong></button>
-                                <button type="button" aria-label="Cursief"><em>I</em></button>
-                                <button type="button" aria-label="Kop 2">H2</button>
-                                <button type="button" aria-label="Lijst">Lijst</button>
-                                <button type="button" aria-label="Link">Link</button>
+                                <button type="button" aria-label="Vet" data-rich-command="bold"><strong>B</strong></button>
+                                <button type="button" aria-label="Cursief" data-rich-command="italic"><em>I</em></button>
+                                <button type="button" aria-label="Kop 2" data-rich-command="formatBlock" data-rich-value="h2">H2</button>
+                                <button type="button" aria-label="Lijst" data-rich-command="insertUnorderedList">Lijst</button>
+                                <button type="button" aria-label="Link" data-rich-command="createLink">Link</button>
                             </div>
-                            <div class="articles-rich-content" contenteditable="true" role="textbox" aria-label="Artikeltekst" aria-multiline="true">
+                            <div class="articles-rich-content" contenteditable="true" role="textbox" aria-label="Artikeltekst" aria-multiline="true" data-article-content>
                                 <?php if (!$isNewArticle): ?>
                                     <h2>Je hoeft het niet alleen te doen.</h2>
                                     <p>Vraag iemand die je vertrouwt om je te steunen bij je eerste rookvrije moment.</p>
@@ -111,15 +111,15 @@ $articleTitle = $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen met stoppen.';
                         </label>
                         <label class="articles-field" for="article-author">
                             <span>Auteur</span>
-                            <input id="article-author" type="text" value="Redactie Vitaal">
+                            <input id="article-author" data-article-author type="text" value="Redactie Vitaal">
                         </label>
                         <label class="articles-field" for="article-duration">
                             <span>Leestijd</span>
-                            <input id="article-duration" type="text" value="4 minuten">
+                            <input id="article-duration" data-article-duration type="text" value="4 minuten">
                         </label>
                         <label class="articles-field" for="article-status">
                             <span>Status</span>
-                            <select id="article-status">
+                            <select id="article-status" data-article-status-select>
                                 <option<?= $isNewArticle ? '' : ' selected' ?>>Gepubliceerd</option>
                                 <option<?= $isNewArticle ? ' selected' : '' ?>>Concept</option>
                             </select>
@@ -128,9 +128,9 @@ $articleTitle = $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen met stoppen.';
                     </section>
 
                     <section class="articles-preview-card" id="article-preview" aria-label="Voorbeeld voor gebruikers">
-                        <div class="articles-preview-image articles-banner--forest" role="img" aria-label="Mensen wandelen in een bos"></div>
-                        <p class="articles-preview-meta">Roken &amp; drugs · 4 min</p>
-                        <h2><?= $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen<br>met stoppen.' ?></h2>
+                        <div class="articles-preview-image articles-banner--forest" data-article-preview-image role="img" aria-label="Mensen wandelen in een bos"></div>
+                        <p class="articles-preview-meta" data-sidebar-article-meta>Roken &amp; drugs · 4 min</p>
+                        <h2 data-article-preview-title><?= $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen<br>met stoppen.' ?></h2>
                         <p>Zo verzacht je artikel in de app.</p>
                     </section>
 
@@ -139,10 +139,33 @@ $articleTitle = $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen met stoppen.';
                         <p>Controleer de inhoud en eventuele bronnen. Voeg geen persoonlijke gezondheidsgegevens toe. Een banner / previewafbeelding is verplicht.</p>
                     </section>
 
-                    <button class="articles-button articles-button--soft articles-archive-button" type="button">Artikel archiveren</button>
+                    <button class="articles-button articles-button--soft articles-archive-button" type="button" data-archive-article>Artikel archiveren</button>
+                    <button class="articles-button articles-button--soft articles-sidebar-action" type="button" data-open-dialog="article-preview-dialog">Voorbeeld bekijken</button>
                 </aside>
             </div>
         </main>
     </div>
+
+    <dialog class="sa-dialog sa-dialog--article" id="article-preview-dialog" aria-labelledby="article-preview-title">
+        <section class="sa-article-preview">
+            <header>
+                <h2 id="article-preview-title">Voorbeeld in de app</h2>
+                <button class="sa-dialog__cancel" type="button" data-close-dialog>Sluiten</button>
+            </header>
+            <div class="sa-article-preview__scroll">
+                <div class="sa-article-preview__image articles-banner--forest" data-modal-article-image role="img" aria-label="Artikelafbeelding"></div>
+                <p class="articles-preview-meta" data-modal-article-meta>ROKEN &amp; DRUGS · 4 MIN LEZEN</p>
+                <h1 data-modal-article-title>Klein beginnen met stoppen.</h1>
+                <p data-modal-article-intro>Een rookvrij leven begint niet met perfect zijn, maar met één haalbare stap.</p>
+                <div class="sa-article-preview__callout">
+                    <h2>Je hoeft het niet alleen te doen.</h2>
+                    <p>Vraag iemand die je vertrouwt om je te steunen bij je eerste rookvrije moment.</p>
+                </div>
+                <div data-modal-article-content></div>
+            </div>
+        </section>
+    </dialog>
+
+    <script src="../js/superadmin-pages.js" defer></script>
 </body>
 </html>
