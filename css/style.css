@@ -479,10 +479,15 @@
 .super-admin-sidebar__logout {
   align-self: flex-start;
   margin-top: 30px;
+ padding: 0;
+ border: 0;
+ background: none;
+ font-family: inherit;
   color: #c62828;
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
+ cursor: pointer;
 }
 .super-admin-sidebar__logout:hover, .super-admin-sidebar__logout:focus-visible {
   text-decoration: underline;
@@ -578,10 +583,15 @@ body {
 .team-admin-sidebar__logout {
   align-self: flex-start;
   margin-top: 30px;
+ padding: 0;
+ border: 0;
+ background: none;
+ font-family: inherit;
   color: #B8202E;
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
+ cursor: pointer;
 }
 .team-admin-sidebar__logout:hover, .team-admin-sidebar__logout:focus-visible {
   text-decoration: underline;

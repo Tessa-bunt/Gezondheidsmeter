@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/Components/pageAccess.php';
+requirePageRole('super_admin');
 $activePage = 'teams';
 ?>
 <!DOCTYPE html>
@@ -20,7 +22,7 @@ $activePage = 'teams';
                     <span>/</span>
                     <span>Vitaal</span>
                 </div>
-                <p class="teams-page__account">Noor · Super admin</p>
+                <p class="teams-page__account"><?= htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES, 'UTF-8') ?> · Super admin</p>
             </header>
 
             <section class="teams-page__intro">

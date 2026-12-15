@@ -34,6 +34,7 @@ $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
 // Define routes
 $router->get('/me', fn() => $userController->me());
 $router->post('/login', fn() => $userController->login($body));
-$router->post('/logout', fn() => $userController->logout());
+$router->get('/logout', fn() => $userController->logout($body));
+$router->post('/logout', fn() => $userController->logout($body));
 // Run it!
 $router->run();

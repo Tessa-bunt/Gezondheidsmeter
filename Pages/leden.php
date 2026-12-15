@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/Components/pageAccess.php';
+requirePageRole('team_admin');
 $activePage = 'leden';
 
 
@@ -23,7 +25,7 @@ $activePage = 'leden';
                     <span aria-hidden="true">/</span>
                     <span>Vitaal</span>
                 </div>
-                <p class="teams-page__account">Noor · Super admin</p>
+                <p class="teams-page__account"><?= htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES, 'UTF-8') ?> · Team admin</p>
             </header>
 
             <section class="teams-page__intro" aria-labelledby="teams-page-title">

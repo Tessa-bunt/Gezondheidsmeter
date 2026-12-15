@@ -101,10 +101,15 @@ $sidebar-danger: #c62828;
     &__logout {
         align-self: flex-start;
         margin-top: 30px;
+        padding: 0;
+        border: 0;
+        background: none;
+        font-family: inherit;
         color: $sidebar-danger;
         font-size: 0.8rem;
         font-weight: 600;
         text-decoration: none;
+        cursor: pointer;
 
         &:hover,
         &:focus-visible {
