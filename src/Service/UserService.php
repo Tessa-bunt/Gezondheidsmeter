@@ -31,6 +31,7 @@ class UserService
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user->id;
         $_SESSION['username'] = $user->username;
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
         return [
             'session_id'    => $session['session_id'],

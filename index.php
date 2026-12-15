@@ -13,10 +13,11 @@ $userRepository = new UserRepository($pdo);
 $userService = new UserService($userRepository);
 $userController = new UserController($userService);
 
-$body = [];
+$body = $_POST;
 
 if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
-    $body = json_decode(file_get_contents('php://input'), true) ?? [];
+    $jsonBody = json_decode(file_get_contents('php://input'), true);
+    $body = is_array($jsonBody) ? $jsonBody : [];
 }
 // Create Router instance
 $router = new \Bramus\Router\Router();
