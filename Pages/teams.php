@@ -76,6 +76,230 @@ $activePage = 'teams';
                                 <td>Actief</td>
                                 <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
                             </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                                                    <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                                                    <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
+                                                        <tr data-team-row>
+                                <th scope="row">Hogeschool Utrecht</th>
+                                <td>Sanne de Vries</td>
+                                <td>128</td>
+                                <td>Actief</td>
+                                <td><a href="#team-hogeschool-utrecht">Beheren</a></td>
+                            </tr>
                             <tr data-team-row>
                                 <th scope="row">Studio Noord</th>
                                 <td>David Meijer</td>
@@ -100,7 +324,14 @@ $activePage = 'teams';
                         </tbody>
                     </table>
                 </div>
-                <p class="teams-pagination" data-team-count>1–4 van 24 teams</p>
+                <div class="teams-pagination">
+                    <p data-team-count>1–4 van 36 teams</p>
+                    <nav class="teams-pagination__controls" aria-label="Paginering teams" data-team-pagination>
+                        <button type="button" data-team-page-prev aria-label="Vorige pagina">‹</button>
+                        <div class="teams-pagination__pages" data-team-pages></div>
+                        <button type="button" data-team-page-next aria-label="Volgende pagina">›</button>
+                    </nav>
+                </div>
             </section>
             <p class="sa-editor-status" role="status" data-team-status hidden></p>
 

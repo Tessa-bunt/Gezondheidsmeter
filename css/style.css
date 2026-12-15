@@ -894,22 +894,54 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-top: 6px;
   color: #547168;
   font-size: 0.55rem;
 }
-.teams-pagination > div {
+.teams-pagination__controls,
+.teams-pagination__pages {
   display: flex;
   align-items: center;
   gap: 9px;
 }
-.teams-pagination a {
+.teams-pagination button {
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: inherit;
-  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
 }
-.teams-pagination a:hover, .teams-pagination a:focus-visible, .teams-pagination a.is-current {
+.teams-pagination button:hover,
+.teams-pagination button:focus-visible,
+.teams-pagination button.is-current {
   color: #174b3d;
   font-weight: 600;
+}
+.teams-pagination button:focus-visible {
+  outline: 2px solid #174b3d;
+  outline-offset: 3px;
+}
+.teams-pagination button:disabled {
+  color: #547168;
+  cursor: default;
+  opacity: 0.5;
+}
+.teams-pagination p {
+  margin: 0;
+}
+.teams-pagination span {
+  color: #547168;
+}
+.teams-pagination__controls[hidden] {
+  display: none;
+}
+@media (max-width: 420px) {
+  .teams-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 .teams-bottom {
@@ -2223,10 +2255,6 @@ body {
 .teams-table tbody tr[hidden],
 .articles-table tbody tr[hidden] {
   display: none;
-}
-
-.teams-pagination {
-  display: block;
 }
 
 .teams-privacy-card {

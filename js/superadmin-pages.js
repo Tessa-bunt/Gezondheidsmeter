@@ -27,6 +27,87 @@ document.addEventListener('DOMContentLoaded', () => {
     const teamSearch = document.querySelector('[data-team-search]');
     const teamCount = document.querySelector('[data-team-count]');
     const teamStatus = document.querySelector('[data-team-status]');
+    const teamPagination = document.querySelector('[data-team-pagination]');
+    const teamPageButtons = document.querySelector('[data-team-pages]');
+    const teamPreviousButton = document.querySelector('[data-team-page-prev]');
+    const teamNextButton = document.querySelector('[data-team-page-next]');
+    const teamPageSize = 4;
+    let currentTeamPage = 1;
+
+    function renderTeamPagination(pageCount) {
+        if (!(teamPagination instanceof HTMLElement) || !(teamPageButtons instanceof HTMLElement)) {
+            return;
+        }
+
+        teamPageButtons.replaceChildren();
+        teamPagination.hidden = pageCount <= 1;
+        if (teamPreviousButton instanceof HTMLButtonElement) {
+            teamPreviousButton.disabled = currentTeamPage <= 1;
+        }
+        if (teamNextButton instanceof HTMLButtonElement) {
+            teamNextButton.disabled = currentTeamPage >= pageCount;
+        }
+
+        let pages;
+        if (pageCount <= 5) {
+            pages = Array.from({ length: pageCount }, (_, index) => index + 1);
+        } else if (currentTeamPage <= 3) {
+            pages = [1, 2, 3, 'ellipsis', pageCount];
+        } else if (currentTeamPage >= pageCount - 2) {
+            pages = [1, 'ellipsis', pageCount - 2, pageCount - 1, pageCount];
+        } else {
+            pages = [1, 'ellipsis', currentTeamPage - 1, currentTeamPage, currentTeamPage + 1, 'ellipsis', pageCount];
+        }
+
+        pages.forEach((page) => {
+            if (page === 'ellipsis') {
+                const ellipsis = document.createElement('span');
+                ellipsis.textContent = '…';
+                ellipsis.setAttribute('aria-hidden', 'true');
+                teamPageButtons.append(ellipsis);
+                return;
+            }
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.dataset.teamPage = String(page);
+            button.textContent = String(page);
+            button.setAttribute('aria-label', `Pagina ${page}`);
+            if (page === currentTeamPage) {
+                button.classList.add('is-current');
+                button.setAttribute('aria-current', 'page');
+            }
+            teamPageButtons.append(button);
+        });
+    }
+
+    function filterTeams() {
+        if (!(teamTable instanceof HTMLTableSectionElement)) {
+            return;
+        }
+        const query = teamSearch instanceof HTMLInputElement ? teamSearch.value.trim().toLocaleLowerCase('nl') : '';
+        const rows = [...teamTable.querySelectorAll('[data-team-row]')];
+        const matches = rows.filter((row) => row.textContent.toLocaleLowerCase('nl').includes(query));
+        const pageCount = Math.max(1, Math.ceil(matches.length / teamPageSize));
+        currentTeamPage = Math.min(currentTeamPage, pageCount);
+        const start = matches.length === 0 ? 0 : (currentTeamPage - 1) * teamPageSize;
+        const visibleRows = new Set(matches.slice(start, start + teamPageSize));
+
+        rows.forEach((row) => {
+            row.hidden = !visibleRows.has(row);
+        });
+
+        if (teamCount) {
+            if (matches.length === 0) {
+                teamCount.textContent = '0 resultaten';
+            } else {
+                const end = Math.min(start + teamPageSize, matches.length);
+                const totalLabel = query ? 'resultaten' : 'teams';
+                teamCount.textContent = `${start + 1}–${end} van ${matches.length} ${totalLabel}`;
+            }
+        }
+        renderTeamPagination(pageCount);
+    }
 
     if (teamForm instanceof HTMLFormElement && teamTable instanceof HTMLTableSectionElement) {
         teamForm.addEventListener('submit', (event) => {
@@ -56,6 +137,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 row.append(cell);
             });
             teamTable.append(row);
+            if (teamSearch instanceof HTMLInputElement) {
+                teamSearch.value = '';
+            }
+            currentTeamPage = Math.ceil(teamTable.querySelectorAll('[data-team-row]').length / teamPageSize);
             teamForm.reset();
             teamForm.closest('dialog')?.close();
             filterTeams();
@@ -66,24 +151,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    function filterTeams() {
-        if (!(teamTable instanceof HTMLTableSectionElement)) {
+    teamPagination?.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) {
             return;
         }
-        const query = teamSearch instanceof HTMLInputElement ? teamSearch.value.trim().toLocaleLowerCase('nl') : '';
-        const rows = [...teamTable.querySelectorAll('[data-team-row]')];
-        const visibleRows = rows.filter((row) => {
-            const visible = row.textContent.toLocaleLowerCase('nl').includes(query);
-            row.hidden = !visible;
-            return visible;
-        });
-        if (teamCount) {
-            teamCount.textContent = query
-                ? `${visibleRows.length} resultaten`
-                : `1–${rows.length} van ${24 + Math.max(0, rows.length - 4)} teams`;
+        const button = event.target.closest('button');
+        if (!(button instanceof HTMLButtonElement) || button.disabled) {
+            return;
         }
-    }
-    teamSearch?.addEventListener('input', filterTeams);
+
+        if (button === teamPreviousButton) {
+            currentTeamPage -= 1;
+        } else if (button === teamNextButton) {
+            currentTeamPage += 1;
+        } else if (button.dataset.teamPage) {
+            currentTeamPage = Number(button.dataset.teamPage);
+        }
+        filterTeams();
+    });
+
+    teamSearch?.addEventListener('input', () => {
+        currentTeamPage = 1;
+        filterTeams();
+    });
+    filterTeams();
 
     const questionRows = document.querySelector('[data-question-rows]');
     const questionCount = document.querySelector('[data-question-count]');

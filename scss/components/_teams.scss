@@ -157,18 +157,39 @@ $teams-heading-size: 2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     margin-top: 6px;
     color: $muted;
     font-size: $teams-caption-size;
 
-    > div { display: flex; align-items: center; gap: 9px; }
-    a {
+    &__controls,
+    &__pages { display: flex; align-items: center; gap: 9px; }
+
+    button {
+        padding: 0;
+        border: 0;
+        background: transparent;
         color: inherit;
-        text-decoration: none;
+        font: inherit;
+        cursor: pointer;
 
         &:hover,
         &:focus-visible,
         &.is-current { color: $green; font-weight: 600; }
+        &:focus-visible { outline: 2px solid $green; outline-offset: 3px; }
+        &:disabled { color: $muted; cursor: default; opacity: .5; }
+    }
+
+    p { margin: 0; }
+    span { color: $muted; }
+}
+
+.teams-pagination__controls[hidden] { display: none; }
+
+@media (max-width: 420px) {
+    .teams-pagination {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
