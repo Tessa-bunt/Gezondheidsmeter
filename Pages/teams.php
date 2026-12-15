@@ -15,21 +15,21 @@ $activePage = 'teams';
 
         <main class="super-admin-content teams-page">
             <header class="teams-page__header">
-                <div class="teams-page__breadcrumb" aria-label="Breadcrumb">
+                <div class="teams-page__breadcrumb">
                     <span>Platformbeheer</span>
-                    <span aria-hidden="true">/</span>
+                    <span>/</span>
                     <span>Vitaal</span>
                 </div>
                 <p class="teams-page__account">Noor · Super admin</p>
             </header>
 
-            <section class="teams-page__intro" aria-labelledby="teams-page-title">
+            <section class="teams-page__intro">
                 <p class="teams-page__eyebrow">Platformbeheer</p>
                 <h1 id="teams-page-title">Alle teams. Eén overzicht.</h1>
                 <p>Beheer organisaties, teambeheerders en toegang tot de gezondheidsmeter.</p>
             </section>
 
-            <section class="teams-stats" aria-label="Teamstatistieken">
+            <section class="teams-stats">
                 <article class="teams-stat">
                     <p>Actieve teams</p>
                     <strong>24</strong>
@@ -55,7 +55,7 @@ $activePage = 'teams';
                 <button class="teams-button" type="button">+ Nieuw team</button>
             </div>
 
-            <section class="teams-table-card" aria-label="Teams">
+            <section class="teams-table-card">
                 <div class="teams-table-scroll">
                     <table class="teams-table">
                         <thead>

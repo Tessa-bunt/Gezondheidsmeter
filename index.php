@@ -6,7 +6,6 @@ require __DIR__ . '/vendor/autoload.php';
 use App\Repository\UserRepository;
 use App\Service\UserService;
 use App\Controller\UserController;
-use pdo\PDO;
 
 require_once __DIR__ . '/db/db.php';
 
@@ -21,6 +20,15 @@ if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
 }
 // Create Router instance
 $router = new \Bramus\Router\Router();
+
+$scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+// $basePath = str_ends_with($scriptName, 'index.php') ? rtrim(dirname($scriptName), '/\\') : '';
+
+// // Tijdelijk: ga vanaf / naar de loginpagina
+// $router->get('/', function () use ($basePath) {
+//     header('Location: ' . $basePath . '/pages/login.php');
+//     exit;
+// });
 
 // Define routes
 $router->get('/me', fn() => $userController->me());
