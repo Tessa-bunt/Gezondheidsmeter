@@ -17,14 +17,19 @@ $activePage = 'leden';
         <?php require __DIR__ . '/Placeholders/placeholderLeden.php';?>
 
         <main class="team-admin-content">
-            <div class="Contextbalk">
-                <div class="BreadCrumb">
-                    <p>TEAMBEHEER / [TEAM NAAM]</p>
+            <header class="teams-page__header">
+                <div class="teams-page__breadcrumb" aria-label="Breadcrumb">
+                    <span>TEAMBEHEER</span>
+                    <span aria-hidden="true">/</span>
+                    <span>Vitaal</span>
                 </div>
-            </div>
-            <p class="Alt">JOUW TEAM IN BEELD</p>
-            <h1>Een team begint bij mensen.</h1>
-            <p>Beheer lidmaatschappen en uitnodigingen, niet de gezondheid van individuele leden.</p>
+                <p class="teams-page__account">Noor · Super admin</p>
+            </header>
+
+            <section class="teams-page__intro" aria-labelledby="teams-page-title">
+                <h1 id="teams-page-title">Alle teams. Eén overzicht.</h1>
+                <p>Beheer organisaties, teambeheerders en toegang tot de gezondheidsmeter.</p>
+            </section>
             <div class="Search">
                 <input type="text" placeholder="Zoek op naam of e-mailadres…" id="SearchEmail">
                 <button class="btn__small">+ Lid uitnodigen</button>
@@ -62,6 +67,7 @@ $activePage = 'leden';
                         ?>
                 </div>
             </div>
+            </div>
             <div class="invite">
                 <h1>Samen deelnemen</h1>
                 <button class="btn__invite">Genereer link</button>
@@ -82,8 +88,6 @@ $activePage = 'leden';
     document.querySelectorAll(".Elements").forEach(Element => {
         NOElements++;
     });
-
-
 
     document.querySelectorAll(".PageBtn").forEach(button => {
         button.addEventListener("click", event => {
