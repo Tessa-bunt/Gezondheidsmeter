@@ -49,17 +49,58 @@ class UserController
 
     public function login(array $body)
     {
+        $isJsonRequest = str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json');
+        if (!$isJsonRequest) {
+            $csrfToken = $body['csrf_token'] ?? '';
+            if (
+                !is_string($csrfToken)
+                || !is_string($_SESSION['csrf_token'] ?? null)
+                || !hash_equals($_SESSION['csrf_token'], $csrfToken)
+            ) {
+                $this->loginFailure('Je sessie is verlopen. Probeer opnieuw in te loggen.', 403, false);
+            }
+        }
+
         $username = $body['username'] ?? '';
         $password = $body['password'] ?? '';
+        if (!is_string($username) || !is_string($password)) {
+            $this->loginFailure('Ongeldige inloggegevens.', 422, $isJsonRequest);
+        }
+
+        $username = trim($username);
 
         $error = $this->validateUserLogin($username, $password);
         if ($error) {
-            $this->json(['error' => $error], 422);
+            $this->loginFailure($error, 422, $isJsonRequest);
+        }
+
+        try {
+            $user = $this->userService->login($username, $password);
+        } catch (\Exception $exception) {
+            if ($exception->getCode() !== 401) {
+                throw $exception;
+            }
+            $this->loginFailure('Gebruikersnaam of wachtwoord is onjuist.', 401, $isJsonRequest);
+        }
+
+        if (!$isJsonRequest) {
+            header('Location: pages/overzicht.php', true, 303);
             exit;
         }
 
-        $user = $this->userService->login($username, $password);
         return $this->json($user);
+    }
+
+    private function loginFailure(string $message, int $status, bool $isJsonRequest): never
+    {
+        if ($isJsonRequest) {
+            $this->json(['error' => $message], $status);
+            exit;
+        }
+
+        $_SESSION['login_error'] = $message;
+        header('Location: pages/login.php', true, 303);
+        exit;
     }
 
     // partij past zichzelf aan

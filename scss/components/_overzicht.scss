@@ -1,9 +1,14 @@
 @use '../global/variables' as *;
 
 .team-admin-content{
-    display:flex;
-    flex-direction: column;
-    gap:2em;
+    padding: 25px;
+    font-family: "Poppins", sans-serif;
+
+    .Overzicht{
+        display:flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
 
     h1{
         color: $primary_color;
@@ -26,6 +31,7 @@
         justify-content: space-between;    
     }
 
+    //block info
     .info_area_A{
         display:flex;
         width:100%;
@@ -36,14 +42,27 @@
             padding:25px;
             border-radius: 20px;
 
+            p{
+                font-size: 0.55rem;
+                font-weight: 600;
+                color:$primary_color
+            }
+
             h1{
                 margin:1rem 0rem 1rem 0rem;
                 color: $primary_color;
-                font-size:2.7em;
+                font-size:2rem;
+            }
+
+            h2{
+                font-size: 0.9rem;
+                color: gray;
+                font-weight: 300;
             }
         }
     }
 
+    //bar graph
     .info_area_B{
         display:flex;
         width:100%;
@@ -59,13 +78,12 @@
         h1{
             margin:0.7rem 0rem 1.5rem 0rem;
             color: $primary_color;
-            font-size:2.7em;
+            font-size:2rem;
         }
 
         .graph_area{
             display:flex;
             flex-direction: column;
-            gap:1.5rem;
         }
 
         .graph{
@@ -86,14 +104,14 @@
             width:68%;
             height:1rem;
             border-radius: 20px;
-            background-color:yellow;
+            background-color:#BE802B;
         }
 
         .PercentBar_B{
             width:48%;
             height:1rem;
             border-radius: 20px;
-            background-color:yellow;
+            background-color:#174B3D;
         }
 
         .info{

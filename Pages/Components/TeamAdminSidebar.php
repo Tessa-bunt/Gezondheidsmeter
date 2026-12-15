@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <section class="team-admin-sidebar__privacy" aria-labelledby="team-admin-privacy-title">
+    <section class="team-admin-sidebar__privacy">
         <h2 id="team-admin-privacy-title">Privacy voorop.</h2>
         <p>Geen toegang tot individuele antwoorden of scores.</p>
     </section>
