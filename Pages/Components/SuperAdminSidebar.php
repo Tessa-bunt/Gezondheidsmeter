@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/pageAccess.php';
+requirePageRole('super_admin');
+?>
 <aside class="super-admin-sidebar" aria-label="Super admin navigatie">
     <div class="super-admin-sidebar__brand">
         <h1>Vitaal</h1>
@@ -25,5 +29,11 @@
         <p>Geen toegang tot individuele antwoorden of scores.</p>
     </section>
 
-    <a class="super-admin-sidebar__logout" href="../logout.php">Uitloggen</a>
+    <form method="post" action="../logout">
+        <?php
+        $_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
+        ?>
+        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>">
+        <button class="super-admin-sidebar__logout" type="submit">Uitloggen</button>
+    </form>
 </aside>

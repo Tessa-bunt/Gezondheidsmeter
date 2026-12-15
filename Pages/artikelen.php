@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/Components/pageAccess.php';
+requirePageRole('super_admin');
 $activePage = 'artikelen';
 $articles = [
     ['title' => 'Klein beginnen met stoppen.', 'theme' => 'Roken & drugs', 'status' => 'Gepubliceerd', 'updated' => '14 dec', 'image' => 'forest'],
@@ -28,7 +30,7 @@ $articles = [
                     <span aria-hidden="true">/</span>
                     <span>Artikelen</span>
                 </div>
-                <p>Noor · Super admin</p>
+                <p><?= htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES, 'UTF-8') ?> · Super admin</p>
             </header>
 
             <section class="articles-intro" aria-labelledby="articles-title">

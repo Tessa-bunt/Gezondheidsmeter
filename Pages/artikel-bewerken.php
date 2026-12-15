@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/Components/pageAccess.php';
+requirePageRole('super_admin');
 $activePage = 'artikelen';
 $isNewArticle = isset($_GET['nieuw']) && $_GET['nieuw'] === '1';
 $articleTitle = $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen met stoppen.';
@@ -22,7 +24,7 @@ $articleTitle = $isNewArticle ? 'Nieuw artikel' : 'Klein beginnen met stoppen.';
                     <span aria-hidden="true">/</span>
                     <a href="artikelen.php">Artikelen</a>
                 </div>
-                <p>Noor · Super admin</p>
+                <p><?= htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES, 'UTF-8') ?> · Super admin</p>
             </header>
 
             <a class="articles-back-link" href="artikelen.php">‹ Terug naar artikelen</a>
