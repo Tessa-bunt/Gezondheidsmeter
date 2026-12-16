@@ -22,8 +22,6 @@ if (str_contains($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {
 // Create Router instance
 $router = new \Bramus\Router\Router();
 
-<<<<<<< Updated upstream
-=======
 //$scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
 // $basePath = str_ends_with($scriptName, 'index.php') ? rtrim(dirname($scriptName), '/\\') : '';
 
@@ -33,7 +31,6 @@ $router = new \Bramus\Router\Router();
 //     exit;
 // });
 
->>>>>>> Stashed changes
 // Define routes
 $router->get('/me', fn() => $userController->me());
 $router->post('/login', fn() => $userController->login($body));
