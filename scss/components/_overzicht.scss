@@ -1,0 +1,156 @@
+@use '../global/variables' as *;
+
+.team-admin-content{
+    padding: 25px;
+    font-family: "Poppins", sans-serif;
+
+    .Overzicht{
+        display:flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    h1{
+        color: $primary_color;
+        font-size:3em;
+        margin:0px;
+    }
+
+    .BreadCrumb{
+        display:flex;
+        justify-content: space-between;
+
+        p{
+            margin:0px;
+        }
+    }
+
+    .DropDown{
+        display:flex;
+        width:100%;
+        justify-content: space-between;    
+    }
+
+    //block info
+    .info_area_A{
+        display:flex;
+        width:100%;
+        justify-content: space-between;
+        div{
+            width:29%;
+            background-color: white;
+            padding:25px;
+            border-radius: 20px;
+
+            p{
+                font-size: 0.55rem;
+                font-weight: 600;
+                color:$primary_color
+            }
+
+            h1{
+                margin:1rem 0rem 1rem 0rem;
+                color: $primary_color;
+                font-size:2rem;
+            }
+
+            h2{
+                font-size: 0.9rem;
+                color: gray;
+                font-weight: 300;
+            }
+        }
+    }
+
+    //bar graph
+    .info_area_B{
+        display:flex;
+        width:100%;
+        justify-content: space-between;
+
+        .team_graph{
+            width:65%;
+            background-color: white;
+            padding:25px;
+            border-radius: 20px;
+        }
+
+        h1{
+            margin:0.7rem 0rem 1.5rem 0rem;
+            color: $primary_color;
+            font-size:2rem;
+        }
+
+        .graph_area{
+            display:flex;
+            flex-direction: column;
+        }
+
+        .graph{
+            display:flex;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .Bar{
+            background: $secondary_color;
+            height:1rem;
+            width:50%;
+            border-radius: 20px;
+
+        }
+
+        .PercentBar_A{
+            width:68%;
+            height:1rem;
+            border-radius: 20px;
+            background-color:#BE802B;
+        }
+
+        .PercentBar_B{
+            width:48%;
+            height:1rem;
+            border-radius: 20px;
+            background-color:#174B3D;
+        }
+
+        .info{
+            width:25%;
+            background-color: $primary_color;
+            color:white;
+            padding:25px;
+            border-radius: 20px;
+
+            h1{
+                margin:0.7rem 0rem 1.5rem 0rem;
+                color: white;
+                font-size:3rem;
+            }
+
+            p{
+                margin:1rem;
+            }
+        }
+    }
+
+    .groups{
+        background-color: white;
+        padding:25px;
+        border-radius: 20px;
+
+        .categories{
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            background-color: $secondary_color;
+            padding:20px;
+            border-radius: 10px;
+        }
+
+        .Elements{
+            display:grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            padding:20px;
+        }
+    }
+}
+

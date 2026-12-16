@@ -8,7 +8,7 @@ use PDO;
 
 class UserRepository
 {
-    private $pdo;
+    private PDO $pdo;
 
     public function __construct(PDO $pdo)
     {
@@ -135,18 +135,18 @@ class UserRepository
     public function save(User $user, $passwordHash)
     {
         $statement = $this->pdo->prepare(
-            'INSERT INTO gm_users (username, password) VALUES (?, ?)'
+            'INSERT INTO gm_users (username, password, role) VALUES (?, ?, ?)'
         );
         $statement->execute([
             $user->username,
             $passwordHash,
-
+            $user->role,
         ]);
 
         return new User(
             (string) $this->pdo->lastInsertId(),
             $user->username,
-
+            $user->role,
         );
     }
 
@@ -155,6 +155,7 @@ class UserRepository
         return new User(
             (string) $row['user_id'],
             (string) $row['username'],
+            (string) $row['role'],
         );
     }
 

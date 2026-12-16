@@ -1,0 +1,86 @@
+@use '../global/variables' as *;
+
+
+.team-admin-content{
+
+    .Search{
+        display:flex;
+        gap:20px;
+
+        input{
+            width:70%;
+            border:none;
+            border-radius:20px;
+            padding: 15px;
+        }
+    }
+
+    .leden_area{
+        background-color: white;
+        padding: 25px;
+        border-radius: 20px;
+        display:flex;
+        flex-direction: column;
+
+        h1{
+            font-size: 2em;
+            font-weight: normal;
+        }
+
+        .Leden{
+            background-color: white;
+            border-radius: 20px;
+            height: 40rem;
+            display:flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            .categories{
+                display:grid;
+                grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+                background-color: $secondary_color;
+                padding:20px;
+                border-radius: 10px;
+            }
+
+            .Elements{
+                display:grid;
+                grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+                padding:20px;
+            }
+
+            .pagination{
+                display:flex;
+                gap: 1rem;
+                padding:20px;
+            }
+            .PageBtn{
+                border: none;
+                background-color:white;
+                font-size: 1rem;
+                padding:0px 1rem 0px 1rem;
+
+                &:hover{
+                    cursor:pointer;
+                }
+
+                &:active{
+                    cursor:context-menu;
+                }
+            }
+        }
+    }
+
+    .invite{
+        display:flex;
+        flex-direction:column;
+        border-radius: 20px;
+        background-color:$champagne;
+        padding: 25px;
+
+         h1{
+            font-size: 2em;
+            font-weight: normal;
+        }
+    }
+}

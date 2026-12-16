@@ -1,0 +1,19 @@
+//main components
+@use '../global/variables' as *;
+@use 'overzicht';
+@use 'Login';
+@use 'leden';
+
+//Sidebars
+@use 'superAdminSidebar';
+@use 'teamAdminSidebar';
+
+//Elements
+@use 'button';
+@use 'Input';
+
+//global variables
+body{
+    margin: 0px;
+}
+

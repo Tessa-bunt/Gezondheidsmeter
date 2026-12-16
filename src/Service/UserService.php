@@ -31,8 +31,15 @@ class UserService
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user->id;
         $_SESSION['username'] = $user->username;
+        $_SESSION['role'] = $user->role;
+        $_SESSION['session_id'] = $session['session_id'];
+        $_SESSION['access_token'] = $session['access_token'];
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
         return [
+            'user_id'       => $user->id,
+            'username'      => $user->username,
+            'role'          => $user->role,
             'session_id'    => $session['session_id'],
             'access_token'  => $session['access_token'],
             'expires_at'    => $session['expires_at'],
@@ -62,15 +69,12 @@ class UserService
         return $user;
     }
 
-    public function logout($sessionId = null)
+    public function logout($sessionId = null, $accessToken = null)
     {
-        $bearerToken = getallheaders()['Authorization'] ?? null;
-
-        if (empty($bearerToken) || empty($sessionId)) {
-            throw new Exception('Ongeldig verzoek.', 400);
+        if (!$sessionId || !$accessToken) {
+            return;
         }
 
-        $accessToken = str_replace('Bearer ', '', $bearerToken);
         $this->userRepository->deleteSession($sessionId, $accessToken);
     }
 
@@ -95,7 +99,8 @@ class UserService
             return null;
         }
         $accessToken = str_replace('Bearer ', '', $bearerToken);
-        return $this->userRepository->findSessionByAccessToken($accessToken);
+        $session = $this->userRepository->findSessionByAccessToken($accessToken);
+        return $session ? $this->userRepository->findById($session->user_id) : null;
     }
 
     // partij past zichzelf aan

@@ -1,0 +1,19 @@
+@use 'typography' as *;
+
+$primary_color: #174B3D;
+$primary_colorB: #276453;
+$secondary_color: #E5EEE7;
+$secondary_colorB: #F4F7F3;
+$Background: #e5eee7;
+$GMred: #B8202E;
+$champagne: #F8F0DE;
+
+.Alt{
+    color: $GMred;
+    margin: 0px;
+}
+
+.SubText{
+    color: $primary_color;
+    font-family: Arial, Helvetica, sans-serif;
+}
