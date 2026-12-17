@@ -2,134 +2,152 @@
 require_once __DIR__ . '/Components/pageAccess.php';
 requirePageRole('team_admin');
 $activePage = 'leden';
+require __DIR__ . '/Placeholders/placeholderLeden.php';
+$searchTerm = is_string($_GET['q'] ?? null) ? trim($_GET['q']) : '';
+$members = $TestArrayUsers;
 
+if ($searchTerm !== '') {
+    $members = array_values(array_filter(
+        $members,
+        static fn (array $member): bool => stripos(implode(' ', $member), $searchTerm) !== false
+    ));
+}
 
+$membersPerPage = 5;
+$totalMembers = count($members);
+$totalPages = max(1, (int) ceil($totalMembers / $membersPerPage));
+$requestedPage = filter_var($_GET['page'] ?? null, FILTER_VALIDATE_INT);
+$currentPage = is_int($requestedPage) ? min(max(1, $requestedPage), $totalPages) : 1;
+$pageMembers = array_slice($members, ($currentPage - 1) * $membersPerPage, $membersPerPage);
+$paginationQuery = $_GET;
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Leden beheren</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <div class="team-admin-layout">
+    <div class="team-admin-layout team-admin-members-layout">
         <?php require __DIR__ . '/Components/TeamAdminSidebar.php'; ?>
-        <?php require __DIR__ . '/Placeholders/placeholderLeden.php';?>
 
-        <main class="team-admin-content">
+        <main class="team-admin-content team-admin-members">
             <header class="teams-page__header">
                 <div class="teams-page__breadcrumb" aria-label="Breadcrumb">
-                    <span>TEAMBEHEER</span>
+                    <span>Teambeheer</span>
                     <span aria-hidden="true">/</span>
-                    <span>Vitaal</span>
+                    <span>Hogeschool Utrecht</span>
                 </div>
                 <p class="teams-page__account"><?= htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES, 'UTF-8') ?> · Team admin</p>
             </header>
 
-            <section class="teams-page__intro" aria-labelledby="teams-page-title">
-                <h1 id="teams-page-title">Alle teams. Eén overzicht.</h1>
-                <p>Beheer organisaties, teambeheerders en toegang tot de gezondheidsmeter.</p>
+            <section class="teams-page__intro" aria-labelledby="team-members-title">
+                <h1 id="team-members-title">Een team begint bij mensen.</h1>
+                <p>Beheer lidmaatschappen en uitnodigingen, niet de gezondheid van individuele leden.</p>
             </section>
-            <div class="Search">
-                <input type="text" placeholder="Zoek op naam of e-mailadres…" id="SearchEmail">
-                <button class="btn__small">+ Lid uitnodigen</button>
-            </div>
-            <div class="leden_area">
-                <h1>Leden · #</h1>
-                <div class="Leden">
-                    <div>
-                        <div class="categories">
-                            <p>Naam</p>
-                            <p>E-mail</p>
-                            <p>Rol</p>
-                            <p>Lidmaatschap</p>
-                            <p>Actie</p>
-                        </div>
-                        <?php
-                            
-                            for ($i = 0; $i <= count($TestArrayUsers) - 1; $i++) {
-                                echo "
-                                    <div class='Elements' id='" . $i + 1 . "'>
-                                        <p>" . $TestArrayUsers[$i][0] . "</p>
-                                        <p>" . $TestArrayUsers[$i][1] . "</p>
-                                        <p>" . $TestArrayUsers[$i][2] . "</p>
-                                        <p>" . $TestArrayUsers[$i][3] . "</p>
-                                        <p>" . $TestArrayUsers[$i][4] . "</p>
-                                    </div>  
-                                ";
-                            }
-                            echo "</div>
-                            <div name='1' class='pagination'>
-                                <p>1–5 van " . count($TestArrayUsers) . " leden<p>";
-                                for ($i = 0; $i < count($TestArrayUsers) / 5; $i++) {
-                                    echo "<input type='button' value=" . $i + 1 . " class='PageBtn'>";
-                                }
-                        ?>
+
+            <form class="team-members-toolbar" role="search" action="" method="get">
+                <label class="visually-hidden" for="member-search">Zoek op naam of e-mailadres</label>
+                <input id="member-search" name="q" type="search" value="<?= htmlspecialchars($searchTerm, ENT_QUOTES, 'UTF-8') ?>" placeholder="Zoek op naam of e-mailadres...">
+                <button class="team-members-invite-button" type="button">+ Lid uitnodigen</button>
+            </form>
+
+            <section class="team-members-card" aria-labelledby="team-members-list-title">
+                <h2 id="team-members-list-title">Leden · <?= number_format($totalMembers, 0, ',', '.') ?></h2>
+                <div class="team-members-table-scroll">
+                    <table class="team-members-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Naam</th>
+                                <th scope="col">E-mailadres</th>
+                                <th scope="col">Rol</th>
+                                <th scope="col">Lidmaatschap</th>
+                                <th scope="col">Actie</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($pageMembers as $member): ?>
+                                <tr>
+                                    <th scope="row"><?= htmlspecialchars($member[0], ENT_QUOTES, 'UTF-8') ?></th>
+                                    <td><?= htmlspecialchars($member[1], ENT_QUOTES, 'UTF-8') ?></td>
+                                    <td><?= htmlspecialchars($member[2], ENT_QUOTES, 'UTF-8') ?></td>
+                                    <td><?= htmlspecialchars($member[3], ENT_QUOTES, 'UTF-8') ?></td>
+                                    <td>
+                                        <button type="button" class="team-members-row-action">
+                                            <?= htmlspecialchars($member[4], ENT_QUOTES, 'UTF-8') ?>
+                                        </button>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                            <?php if ($pageMembers === []): ?>
+                                <tr>
+                                    <td colspan="5">Geen leden gevonden.</td>
+                                </tr>
+                            <?php endif; ?>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-            </div>
-            <div class="invite">
-                <h1>Samen deelnemen</h1>
-                <button class="btn__invite">Genereer link</button>
+                <div class="team-members-pagination">
+                    <p>
+                        <?php if ($totalMembers > 0): ?>
+                            <?= ($currentPage - 1) * $membersPerPage + 1 ?>–<?= min($currentPage * $membersPerPage, $totalMembers) ?>
+                        <?php else: ?>
+                            0
+                        <?php endif; ?>
+                        van <?= number_format($totalMembers, 0, ',', '.') ?> leden
+                    </p>
+                    <nav aria-label="Paginering leden">
+                        <?php if ($currentPage > 1): ?>
+                            <?php $paginationQuery['page'] = $currentPage - 1; ?>
+                            <a href="?<?= htmlspecialchars(http_build_query($paginationQuery), ENT_QUOTES, 'UTF-8') ?>" aria-label="Vorige pagina">‹</a>
+                        <?php endif; ?>
+                        <?php
+                            $firstVisiblePage = max(1, min($currentPage - 1, $totalPages - 2));
+                            $lastVisiblePage = min($totalPages, $firstVisiblePage + 2);
+
+                            if ($firstVisiblePage > 1) {
+                                $paginationQuery['page'] = 1;
+                                echo '<a href="?' . htmlspecialchars(http_build_query($paginationQuery), ENT_QUOTES, 'UTF-8') . '">1</a>';
+                                if ($firstVisiblePage > 2) {
+                                    echo '<span aria-hidden="true">…</span>';
+                                }
+                            }
+
+                            for ($page = $firstVisiblePage; $page <= $lastVisiblePage; $page++) {
+                                $paginationQuery['page'] = $page;
+                                $pageUrl = '?' . htmlspecialchars(http_build_query($paginationQuery), ENT_QUOTES, 'UTF-8');
+                                if ($page === $currentPage) {
+                                    echo '<a href="' . $pageUrl . '" aria-current="page">' . $page . '</a>';
+                                } else {
+                                    echo '<a href="' . $pageUrl . '">' . $page . '</a>';
+                                }
+                            }
+
+                            if ($lastVisiblePage < $totalPages) {
+                                if ($lastVisiblePage < $totalPages - 1) {
+                                    echo '<span aria-hidden="true">…</span>';
+                                }
+                                $paginationQuery['page'] = $totalPages;
+                                echo '<a href="?' . htmlspecialchars(http_build_query($paginationQuery), ENT_QUOTES, 'UTF-8') . '">' . $totalPages . '</a>';
+                            }
+                        ?>
+                        <?php if ($currentPage < $totalPages): ?>
+                            <?php $paginationQuery['page'] = $currentPage + 1; ?>
+                            <a href="?<?= htmlspecialchars(http_build_query($paginationQuery), ENT_QUOTES, 'UTF-8') ?>" aria-label="Volgende pagina">›</a>
+                        <?php endif; ?>
+                    </nav>
+                </div>
+            </section>
+
+            <aside class="team-members-invite-card" aria-labelledby="team-invite-title">
+                <h2 id="team-invite-title">Samen deelnemen</h2>
+                <button type="button">Genereer link</button>
                 <p>Een lid verwijderen trekt alleen teamtoegang in. Persoonlijke gezondheidsgegevens blijven privé.</p>
-                <p>Geen persoonlijke gezondheidsgegevens in deze lijst.</p>
-            </div>
+                <strong>Geen persoonlijke gezondheidsgegevens in deze lijst.</strong>
+            </aside>
         </main>
     </div>
 </body>
 </html>
-
-<script>
-    const paginationButtonCount = document.querySelectorAll(".PageBtn").length;
-    const pagination = document.querySelector(".pagination");
-
-    let NOElements = 0
-
-    document.querySelectorAll(".Elements").forEach(Element => {
-        NOElements++;
-    });
-
-    document.querySelectorAll(".PageBtn").forEach(button => {
-        button.addEventListener("click", event => {
-            const clickedValue = event.currentTarget.value;
-            pagination.setAttribute("name", event.currentTarget.value);
-
-            for (let i = 0; i <= paginationButtonCount; i++) {
-                if(clickedValue == i) {
-                    PageShow = clickedValue * 5;
-                    for(let i = 0; i <= NOElements; i++){
-                        Element = document.getElementById(i + 1);
-                        if (PageShow < 6) {
-                            if (i + 1 > PageShow) {
-                                Element.style.display = 'none';
-                            } else {
-                                Element.style.display = 'grid';
-                            }
-                        } else if (PageShow > 5) {
-                            if (i + 1 <= PageShow - 5) {
-                                Element.style.display = 'none';
-                            } else if(i + 1 > PageShow) {
-                                Element.style.display = 'none';
-                            } else {
-                                Element.style.display = 'grid';
-                            }
-                        }
-                    }
-                }
-            }
-        });
-    });
-
-    function myFunction() {
-        for (let i = 0; i < NOElements + 1; i++) {
-            Element = document.getElementById(i + 1);
-            if (i + 1 >= 6) {
-                Element.style.display = 'none';
-                console.log("fucntion");
-            }
-        }
-    }
-    myFunction();
-</script>

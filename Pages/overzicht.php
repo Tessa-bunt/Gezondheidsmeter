@@ -2,131 +2,113 @@
 require_once __DIR__ . '/Components/pageAccess.php';
 requirePageRole('team_admin');
 $activePage = 'overzicht';
-
-// require_once __DIR__ . '/../src/bootstrap.php';
-
-
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Teamoverzicht</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <div class="team-admin-layout">
+    <div class="team-admin-layout team-admin-dashboard-layout">
         <?php require __DIR__ . '/Components/TeamAdminSidebar.php'; ?>
 
-        <main class="team-admin-content">
+        <main class="team-admin-content team-admin-dashboard">
             <header class="teams-page__header">
                 <div class="teams-page__breadcrumb" aria-label="Breadcrumb">
-                    <span>TEAMBEHEER</span>
+                    <span>Teambeheer</span>
                     <span aria-hidden="true">/</span>
-                    <span>Vitaal</span>
+                    <span>Hogeschool Utrecht</span>
                 </div>
                 <p class="teams-page__account"><?= htmlspecialchars((string) $_SESSION['username'], ENT_QUOTES, 'UTF-8') ?> · Team admin</p>
             </header>
 
-            <section class="teams-page__intro" aria-labelledby="teams-page-title">
-                <h1 id="teams-page-title">Samen werken aan balans..</h1>
-                <p>Beheer organisaties, teambeheerders en toegang tot de gezondheidsmeter.</p>
-            </section>
-            <!-- change with php later -->
-            <div class="Overzicht">
+            <section class="teams-page__intro" aria-labelledby="team-dashboard-title">
+                <h1 id="team-dashboard-title">Samen werken aan balans.</h1>
                 <p>Hogeschool Utrecht · Groepsinzichten over 8 – 14 december</p>
-                <div class="DropDown">
-                    <!-- ▴ up symbol for later use -->
-                    <button class="btn__Dropdown">
-                        8 – 14 december  ▾
-                    </button>
-                    <button class="btn__Dropdown">
-                        Alle groepen  ▾
-                    </button>
-                </div>
-                <div class="info_area_A">
-                    <div>
-                        <p>TEAMLEDEN</p>
-                        <h1>128</h1>
-                        <h2>Actieve lidmaatschappen</h2>
-                    </div>
-                    <div>
-                        <p>DEELNAME</p>
-                        <h1>75%</h1>
-                        <h2>96 van 128 leden deden mee</h2>
-                    </div>
-                    <div>
-                        <p>GROEPSGEMIDDELDE</p>
-                        <h1>73 / 100</h1>
-                        <h2>Voldoende · alleen geaggregeerd</h2>
-                    </div>
-                </div>
-                <div class="info_area_B">
-                    <div class="team_graph">
-                        <h1>73 / 100</h1>
-                        <div class="graph_area">
-                            <div class="graph">
-                                <p>Werk & studie</p>
-                                <div class="Bar">
-                                    <div class="PercentBar_A"></div>
-                                </div>
+            </section>
+
+            <div class="team-dashboard-filters" aria-label="Overzicht filters">
+                <button type="button">8 – 14 december <span aria-hidden="true">⌄</span></button>
+                <button type="button">Alle groepen <span aria-hidden="true">⌄</span></button>
+            </div>
+
+            <section class="team-dashboard-stats" aria-label="Teamstatistieken">
+                <article class="team-dashboard-stat">
+                    <p>Teamleden</p>
+                    <strong>128</strong>
+                    <span>Actieve lidmaatschappen</span>
+                </article>
+                <article class="team-dashboard-stat">
+                    <p>Deelname</p>
+                    <strong>75%</strong>
+                    <span>96 van 128 leden deden mee</span>
+                </article>
+                <article class="team-dashboard-stat">
+                    <p>Groepsgemiddelde</p>
+                    <strong>73 / 100</strong>
+                    <span>Voldoende · alleen geaggregeerd</span>
+                </article>
+            </section>
+
+            <section class="team-dashboard-insights" aria-label="Groepsinzichten">
+                <article class="team-dashboard-scores">
+                    <h2>Waar staat je team?</h2>
+                    <div class="team-dashboard-scores__list">
+                        <div class="team-dashboard-score">
+                            <span>Werk &amp; studie</span>
+                            <div class="team-dashboard-score__track" role="meter" aria-label="Werk en studie" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
+                                <span class="is-amber" style="--score: 68%"></span>
                             </div>
-                            <div class="graph">
-                                <p>Sport & beweging</p>
-                                <div class="Bar">
-                                    <div class="PercentBar_B"></div>
-                                </div>
+                            <strong>68</strong>
+                        </div>
+                        <div class="team-dashboard-score">
+                            <span>Sport &amp; beweging</span>
+                            <div class="team-dashboard-score__track" role="meter" aria-label="Sport en beweging" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76">
+                                <span style="--score: 76%"></span>
                             </div>
-                            <div class="graph">
-                                <p>Voeding</p>
-                                <div class="Bar">
-                                    <div class="PercentBar_A"></div>
-                                </div>
+                            <strong>76</strong>
+                        </div>
+                        <div class="team-dashboard-score">
+                            <span>Voeding</span>
+                            <div class="team-dashboard-score__track" role="meter" aria-label="Voeding" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+                                <span class="is-amber" style="--score: 70%"></span>
                             </div>
-                            <div class="graph">
-                                <p>Alcohol</p>
-                                <div class="Bar">
-                                    <div class="PercentBar_B"></div>
-                                </div>
+                            <strong>70</strong>
+                        </div>
+                        <div class="team-dashboard-score">
+                            <span>Alcohol</span>
+                            <div class="team-dashboard-score__track" role="meter" aria-label="Alcohol" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82">
+                                <span style="--score: 82%"></span>
                             </div>
-                            <div class="graph">
-                                <p>Roken & drugs</p>
-                                <div class="Bar">
-                                    <div class="PercentBar_A"></div>
-                                </div>
+                            <strong>82</strong>
+                        </div>
+                        <div class="team-dashboard-score">
+                            <span>Roken &amp; drugs</span>
+                            <div class="team-dashboard-score__track" role="meter" aria-label="Roken en drugs" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65">
+                                <span class="is-amber" style="--score: 65%"></span>
                             </div>
-                            <div class="graph">
-                                <p>Slaap</p>
-                                <div class="Bar">
-                                    <div class="PercentBar_B"></div>
-                                </div>
+                            <strong>65</strong>
+                        </div>
+                        <div class="team-dashboard-score">
+                            <span>Slaap</span>
+                            <div class="team-dashboard-score__track" role="meter" aria-label="Slaap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="77">
+                                <span style="--score: 77%"></span>
                             </div>
+                            <strong>77</strong>
                         </div>
                     </div>
-                    <div class="info">
-                        <h1>Inzicht zonder mee te kijken.</h1>
-                        <p>Je ziet geen persoonlijke antwoorden, scores of individuele deelname.</p>
-                        <p>Kleine groepen worden afgeschermd om herkenning te voorkomen.</p>
-                        <p>Privacygrens: 10 deelnemers. Ontwerpkeuze, te toetsen aan het PvE.</p>
-                    </div>
-                </div>
-                <div class="groups">
-                    <h1>Groepen binnen je team</h1>
-                    <div class="categories">
-                        <p>Groep</p>
-                        <p>Leden</p>
-                        <p>Deelnemers</p>
-                        <p>Gemiddelde</p>
-                    </div>
-                    <div class="Elements">
-                        <p>Groep</p>
-                        <p>Leden</p>
-                        <p>Deelnemers</p>
-                        <p>Gemiddelde</p>
-                    </div>
-                </div>
-            </div>
+                </article>
+
+                <aside class="team-dashboard-privacy" aria-labelledby="team-dashboard-privacy-title">
+                    <h2 id="team-dashboard-privacy-title">Inzicht zonder mee te kijken.</h2>
+                    <p>Je ziet geen persoonlijke antwoorden, scores of individuele deelname.</p>
+                    <p>Kleine groepen worden afgeschermd om herkenning te voorkomen.</p>
+                    <small>Privacygrens: 10 deelnemers. Ontwerpkeuze, te toetsen aan het PvE.</small>
+                </aside>
+            </section>
         </main>
     </div>
 </body>

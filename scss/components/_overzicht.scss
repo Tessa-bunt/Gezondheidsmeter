@@ -1,156 +1,144 @@
 @use '../global/variables' as *;
 
-.team-admin-content{
-    padding: 25px;
-    font-family: "Poppins", sans-serif;
+$dashboard-green: #174b3d;
+$dashboard-muted: #547168;
+$dashboard-pale: #e5eee7;
+$dashboard-background: #f3f7f3;
 
-    .Overzicht{
-        display:flex;
-        flex-direction: column;
-        gap: 2rem;
+.team-admin-dashboard {
+    padding: 18px 23px;
+    color: $dashboard-green;
+    font-family: 'Poppins', sans-serif;
+
+    .teams-page__intro { margin-top: 14px; }
+    .teams-page__intro h1 {
+        margin: 0 0 10px;
+        font-family: Georgia, serif;
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+    .teams-page__intro > p:last-child { color: $dashboard-muted; font-size: .75rem; }
+}
+
+.team-dashboard-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+
+    button {
+        display: flex;
+        min-height: 35px;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border: 0;
+        border-radius: 10px;
+        background: $dashboard-pale;
+        color: $dashboard-green;
+        font: inherit;
+        font-size: .7rem;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:focus-visible { outline: 2px solid $dashboard-green; outline-offset: 2px; }
+    }
+}
+
+.team-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.team-dashboard-stat {
+    display: flex;
+    min-height: 122px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px;
+    border-radius: 17px;
+    background: #fff;
+
+    p { margin: 0; font-size: .55rem; font-weight: 600; text-transform: uppercase; }
+    strong { font-family: Georgia, serif; font-size: 1.75rem; line-height: 1; }
+    span { color: $dashboard-muted; font-size: .65rem; }
+}
+
+.team-dashboard-insights {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(220px, .85fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.team-dashboard-scores {
+    padding: 19px;
+    border-radius: 17px;
+    background: #fff;
+
+    h2 {
+        margin: 0 0 13px;
+        font-family: Georgia, serif;
+        font-size: 1.25rem;
+        font-weight: 400;
     }
 
-    h1{
-        color: $primary_color;
-        font-size:3em;
-        margin:0px;
-    }
+    &__list { display: grid; gap: 10px; }
+}
 
-    .BreadCrumb{
-        display:flex;
-        justify-content: space-between;
+.team-dashboard-score {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(100px, 1.15fr) 22px;
+    align-items: center;
+    gap: 12px;
+    font-size: .65rem;
 
-        p{
-            margin:0px;
-        }
-    }
+    strong { text-align: right; }
 
-    .DropDown{
-        display:flex;
-        width:100%;
-        justify-content: space-between;    
-    }
+    &__track {
+        height: 9px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: $dashboard-pale;
 
-    //block info
-    .info_area_A{
-        display:flex;
-        width:100%;
-        justify-content: space-between;
-        div{
-            width:29%;
-            background-color: white;
-            padding:25px;
-            border-radius: 20px;
+        span {
+            display: block;
+            width: var(--score);
+            height: 100%;
+            border-radius: inherit;
+            background: $dashboard-green;
 
-            p{
-                font-size: 0.55rem;
-                font-weight: 600;
-                color:$primary_color
-            }
-
-            h1{
-                margin:1rem 0rem 1rem 0rem;
-                color: $primary_color;
-                font-size:2rem;
-            }
-
-            h2{
-                font-size: 0.9rem;
-                color: gray;
-                font-weight: 300;
-            }
-        }
-    }
-
-    //bar graph
-    .info_area_B{
-        display:flex;
-        width:100%;
-        justify-content: space-between;
-
-        .team_graph{
-            width:65%;
-            background-color: white;
-            padding:25px;
-            border-radius: 20px;
-        }
-
-        h1{
-            margin:0.7rem 0rem 1.5rem 0rem;
-            color: $primary_color;
-            font-size:2rem;
-        }
-
-        .graph_area{
-            display:flex;
-            flex-direction: column;
-        }
-
-        .graph{
-            display:flex;
-            width: 100%;
-            justify-content: space-between;
-        }
-
-        .Bar{
-            background: $secondary_color;
-            height:1rem;
-            width:50%;
-            border-radius: 20px;
-
-        }
-
-        .PercentBar_A{
-            width:68%;
-            height:1rem;
-            border-radius: 20px;
-            background-color:#BE802B;
-        }
-
-        .PercentBar_B{
-            width:48%;
-            height:1rem;
-            border-radius: 20px;
-            background-color:#174B3D;
-        }
-
-        .info{
-            width:25%;
-            background-color: $primary_color;
-            color:white;
-            padding:25px;
-            border-radius: 20px;
-
-            h1{
-                margin:0.7rem 0rem 1.5rem 0rem;
-                color: white;
-                font-size:3rem;
-            }
-
-            p{
-                margin:1rem;
-            }
-        }
-    }
-
-    .groups{
-        background-color: white;
-        padding:25px;
-        border-radius: 20px;
-
-        .categories{
-            display:grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            background-color: $secondary_color;
-            padding:20px;
-            border-radius: 10px;
-        }
-
-        .Elements{
-            display:grid;
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-            padding:20px;
+            &.is-amber { background: #be802b; }
         }
     }
 }
 
+.team-dashboard-privacy {
+    padding: 20px;
+    border-radius: 17px;
+    background: $dashboard-green;
+    color: #fff;
+
+    h2 {
+        margin: 0 0 13px;
+        font-family: Georgia, serif;
+        font-size: 1.5rem;
+        line-height: 1.25;
+    }
+
+    p { margin: 0 0 10px; font-size: .7rem; line-height: 1.5; }
+    small { display: block; font-size: .55rem; line-height: 1.5; }
+}
+
+@media (max-width: 760px) {
+    .team-admin-dashboard { padding: 20px 16px; }
+    .team-dashboard-stats { grid-template-columns: 1fr; }
+    .team-dashboard-insights { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+    .team-dashboard-filters { grid-template-columns: 1fr; }
+    .team-dashboard-score { grid-template-columns: minmax(95px, 1fr) minmax(70px, 1fr) 22px; gap: 8px; }
+}
